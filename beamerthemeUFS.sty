@@ -25,13 +25,13 @@
   \begin{tikzpicture}[remember picture,overlay]
     % UFS Logo (right side)
     \node[anchor=north east,inner sep=0.1cm] at (current page.north east) {
-      \includegraphics[height=0.04\paperheight]{ufs_monograma_positivo.png}
+      \includegraphics[height=0.07\paperheight]{ufs_monograma_positivo.png}
     };
     
     % Department Logo (left side, if defined)
     \ifx\@departmentlogo\@empty\else
       \node[anchor=north west,inner sep=0.1cm] at (current page.north west) {
-        \includegraphics[height=0.04\paperheight]{\@departmentlogo}
+        \includegraphics[height=0.07\paperheight]{\@departmentlogo}
       };
     \fi
   \end{tikzpicture}

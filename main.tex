@@ -9,7 +9,37 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-% \usepackage{listings}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Configuração do listings para código
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{gray}
+}
+
+\lstset{style=mystyle}
 
 % Presentation information
 \title{Título da Apresentação}
@@ -202,8 +232,8 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[fragile]{Exemplo de Código}
-\begin{verbatim}
+\begin{frame}[fragile]{Exemplo de Código Python}
+\begin{lstlisting}[language=Python, caption=Função para calcular média de dados]
 def calcular_resultado(dados):
     """
     Funcao para processar dados e 
@@ -216,7 +246,54 @@ def calcular_resultado(dados):
 valores = [1, 2, 3, 4, 5]
 media = calcular_resultado(valores)
 print(f"Resultado: {media}")
-\end{verbatim}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Algoritmo em C++}
+\begin{lstlisting}[language=C++, caption=Implementação de busca binária]
+#include <vector>
+#include <iostream>
+
+int buscaBinaria(std::vector<int>& arr, int target) {
+    int left = 0, right = arr.size() - 1;
+    
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        
+        if (arr[mid] == target) {
+            return mid; // Elemento encontrado
+        }
+        
+        if (arr[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    
+    return -1; // Elemento nao encontrado
+}
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Código JavaScript}
+\begin{lstlisting}[language=Java, caption=Processamento de dados com map/reduce]
+// Processamento de dados de vendas
+const vendas = [
+    { produto: 'A', valor: 100 },
+    { produto: 'B', valor: 250 },
+    { produto: 'A', valor: 150 }
+];
+
+// Calcular total por produto
+const totalPorProduto = vendas
+    .reduce((acc, venda) => {
+        acc[venda.produto] = (acc[venda.produto] || 0) + venda.valor;
+        return acc;
+    }, {});
+
+console.log(totalPorProduto); // { A: 250, B: 250 }
+\end{lstlisting}
 \end{frame}
 
 \begin{frame}[plain,noframenumbering]
