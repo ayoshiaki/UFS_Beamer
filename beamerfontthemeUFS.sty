@@ -1,0 +1,44 @@
+% UFS Font Theme for Beamer
+% Based on the official UFS Brand Manual (Ubuntu font family)
+
+\mode<presentation>
+
+% Try to use Ubuntu font (official UFS typography)
+% If Ubuntu is not available, fall back to Helvetica/Arial
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{helvet}  % Fallback to Helvetica
+  \renewcommand{\familydefault}{\sfdefault}
+\else % if luatex or xelatex
+  \usepackage{fontspec}
+  \setsansfont{Ubuntu}[
+    Extension = .ttf,
+    UprightFont = *-R,
+    BoldFont = *-B,
+    ItalicFont = *-RI,
+    BoldItalicFont = *-BI
+  ]
+\fi
+
+% Set beamer fonts
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\normalfont}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,series=\normalfont}
+
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{footline}{size=\tiny}
+
+% Section page fonts
+\setbeamerfont{section title}{size=\Huge,series=\bfseries}
+
+\mode<all>

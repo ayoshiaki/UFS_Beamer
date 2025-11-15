@@ -1,0 +1,247 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Use the UFS theme
+\usetheme{UFS}
+
+% Additional packages
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+
+% Presentation information
+\title{Título da Apresentação}
+\subtitle{Subtítulo (opcional)}
+\author{Seu Nome}
+\institute{Universidade Federal de Sergipe}
+\date{\today}
+
+\begin{document}
+
+% Title page
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+% Table of contents
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% Section 1
+\section{Introdução}
+
+\begin{frame}{Introdução}
+  \begin{itemize}
+    \item Primeiro ponto importante
+    \item Segundo ponto com sub-itens:
+    \begin{itemize}
+      \item Sub-item A
+      \item Sub-item B
+    \end{itemize}
+    \item Terceiro ponto principal
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Contexto e Motivação}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{Problema:}
+    \begin{itemize}
+      \item Descrição do problema
+      \item Desafios existentes
+      \item Necessidade de solução
+    \end{itemize}
+    
+    \column{0.5\textwidth}
+    \textbf{Solução proposta:}
+    \begin{itemize}
+      \item Abordagem inovadora
+      \item Benefícios esperados
+      \item Impacto potencial
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% Section 2
+\section{Metodologia}
+
+\begin{frame}{Metodologia}
+  \begin{block}{Etapa 1: Planejamento}
+    Descrição das atividades de planejamento e definição de escopo.
+  \end{block}
+  
+  \begin{block}{Etapa 2: Desenvolvimento}
+    Implementação da solução proposta com as ferramentas adequadas.
+  \end{block}
+  
+  \begin{block}{Etapa 3: Validação}
+    Testes e validação dos resultados obtidos.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Materiais e Métodos}
+  \begin{alertblock}{Importante}
+    Aspectos críticos do processo que merecem atenção especial.
+  \end{alertblock}
+  
+  \begin{exampleblock}{Exemplo}
+    Um exemplo concreto de aplicação do método proposto.
+  \end{exampleblock}
+\end{frame}
+
+% Section 3
+\section{Resultados}
+
+\begin{frame}{Resultados Principais}
+  \begin{enumerate}
+    \item Resultado 1: Descrição quantitativa
+    \item Resultado 2: Análise qualitativa
+    \item Resultado 3: Comparação com estado da arte
+  \end{enumerate}
+  
+  \vspace{0.5cm}
+  
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Métrica} & \textbf{Antes} & \textbf{Depois} \\
+    \midrule
+    Eficiência & 45\% & 87\% \\
+    Precisão & 72\% & 95\% \\
+    Tempo & 120s & 35s \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Visualização dos Dados}
+  \begin{center}
+    % Placeholder for image
+    \includegraphics[width=0.7\textwidth]{example-image}
+    
+    \vspace{0.3cm}
+    {\small Figura 1: Descrição da imagem ou gráfico apresentado.}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Equações e Fórmulas}
+  A equação fundamental do nosso modelo é:
+  
+  \begin{equation}
+    E = mc^2
+  \end{equation}
+  
+  \vspace{0.5cm}
+  
+  Também utilizamos a transformada de Fourier:
+  
+  \begin{equation}
+    F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} dt
+  \end{equation}
+\end{frame}
+
+% Section 4
+\section{Discussão}
+
+\begin{frame}{Discussão}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \textbf{Pontos Fortes:}
+    \begin{itemize}
+      \item Alta precisão
+      \item Baixo custo
+      \item Fácil implementação
+    \end{itemize}
+    
+    \column{0.5\textwidth}
+    \textbf{Limitações:}
+    \begin{itemize}
+      \item Escala limitada
+      \item Dependência de dados
+      \item Necessita validação
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Comparação com Trabalhos Relacionados}
+  \begin{table}
+    \centering
+    \caption{Comparação de diferentes abordagens}
+    \begin{tabular}{lccc}
+      \toprule
+      \textbf{Abordagem} & \textbf{Precisão} & \textbf{Custo} & \textbf{Tempo} \\
+      \midrule
+      Método A & 85\% & Alto & 100s \\
+      Método B & 78\% & Médio & 80s \\
+      Nossa proposta & 95\% & Baixo & 35s \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+% Section 5
+\section{Conclusão}
+
+\begin{frame}{Conclusões}
+  \begin{itemize}
+    \item Conclusão 1: Objetivo alcançado com sucesso
+    \item Conclusão 2: Resultados superiores ao esperado
+    \item Conclusão 3: Contribuição significativa para a área
+  \end{itemize}
+  
+  \vspace{1cm}
+  
+  \begin{block}{Trabalhos Futuros}
+    \begin{itemize}
+      \item Extensão para outros domínios
+      \item Otimização de performance
+      \item Validação em larga escala
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo de Código}
+  \begin{lstlisting}[language=Python,basicstyle=\tiny\ttfamily]
+def calcular_resultado(dados):
+    """
+    Funcao para processar dados e 
+    retornar resultado
+    """
+    resultado = sum(dados) / len(dados)
+    return resultado
+
+# Exemplo de uso
+valores = [1, 2, 3, 4, 5]
+media = calcular_resultado(valores)
+print(f"Resultado: {media}")
+  \end{lstlisting}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+  \begin{center}
+    \vspace{2cm}
+    {\Huge Obrigado!}
+    
+    \vspace{1cm}
+    
+    {\Large Perguntas?}
+    
+    \vspace{1.5cm}
+    
+    \texttt{seu.email@ufs.br}
+  \end{center}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referências}
+  \begin{thebibliography}{99}
+    \bibitem{ref1} Autor 1, A. (2023). \textit{Título do Artigo}. Revista Científica, 10(2), 123-145.
+    
+    \bibitem{ref2} Autor 2, B. \& Autor 3, C. (2022). \textit{Livro sobre o Tema}. Editora Acadêmica.
+    
+    \bibitem{ref3} Autor 4, D. et al. (2024). Título da Conferência. \textit{Proceedings of Conference}, pp. 456-478.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

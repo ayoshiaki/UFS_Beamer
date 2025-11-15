@@ -1,0 +1,119 @@
+% Main UFS Beamer Theme
+% Universidade Federal de Sergipe
+% Based on the official UFS Brand Manual
+
+\mode<presentation>
+
+% Load color and font themes
+\usecolortheme{UFS}
+\usefonttheme{UFS}
+
+% Required packages
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Command to set department logo
+\newcommand{\departmentlogo}[1]{\def\@departmentlogo{#1}}
+\departmentlogo{} % Initialize empty
+
+% Frame title template with logos
+\setbeamertemplate{frametitle}{
+  \vspace{0.5cm}
+  
+  % Add logos in the header
+  \begin{tikzpicture}[remember picture,overlay]
+    % UFS Logo (right side)
+    \node[anchor=north east,inner sep=0.35cm] at (current page.north east) {
+      \includegraphics[height=0.8cm]{ufs_monograma_positivo.png}
+    };
+    
+    % Department Logo (left side, if defined)
+    \ifx\@departmentlogo\@empty\else
+      \node[anchor=north west,inner sep=0.3cm] at (current page.north west) {
+        \includegraphics[height=1cm]{\@departmentlogo}
+      };
+    \fi
+  \end{tikzpicture}
+  
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm,dp=0.3cm,leftskip=0.5cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+    \ifx\insertframesubtitle\@empty\else
+      \par\usebeamerfont{framesubtitle}\insertframesubtitle
+    \fi
+  \end{beamercolorbox}
+  \vspace{-0.2cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.05cm]{palette primary}
+  \end{beamercolorbox}
+}
+
+% Title page template
+\setbeamertemplate{title page}{
+  % Background
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[UFSBlue] (current page.north west) rectangle (current page.south east);
+
+  \end{tikzpicture}
+  
+    % UFS Logo (if available, otherwise placeholder)
+    \includegraphics[width=0.15\textwidth]{ufs_principal_negativa.png}
+    
+  \begin{center}
+    
+    \vspace{1cm}
+    
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    
+    \vspace{0.3cm}
+    
+    \ifx\insertsubtitle\@empty\else
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+      \vspace{0.5cm}
+    \fi
+    
+    \vspace{1cm}
+    
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+    
+    \vspace{0.3cm}
+    
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    
+    \vspace{0.5cm}
+    
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \end{center}
+}
+
+% Section page template
+\AtBeginSection[]{
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[UFSBlue] (current page.north west) rectangle (current page.south east);
+    \end{tikzpicture}
+    \vfill
+    \begin{center}
+      {\usebeamerfont{section title}\usebeamercolor[fg]{title}\insertsection\par}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+% Footline template with logos
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.6cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{footline}
+    \usebeamerfont{footline}
+    \insertshortauthor\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}
+}
+
+% Item templates
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+% Block templates with rounded corners
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\mode<all>

@@ -1,0 +1,56 @@
+% UFS Color Theme for Beamer
+% Based on the official UFS Brand Manual
+
+\mode<presentation>
+
+% Define UFS official colors (from brand manual)
+% Primary color: UFS Blue (CMYK 100/80/0/0)
+\definecolor{UFSBlue}{RGB}{3,78,162}
+
+% Secondary colors from the coat of arms
+\definecolor{UFSYellow}{RGB}{253,185,19}  % Gold/Yellow (CMYK 0/30/100/0)
+\definecolor{UFSRed}{RGB}{237,28,36}      % Red (CMYK 0/100/100/0)
+
+% Neutral colors
+\definecolor{UFSGray}{RGB}{100,100,100}
+\definecolor{UFSLightGray}{RGB}{230,230,230}
+
+% Apply colors to beamer elements
+\setbeamercolor{structure}{fg=UFSBlue}
+\setbeamercolor{palette primary}{bg=UFSBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=UFSYellow,fg=black}
+\setbeamercolor{palette tertiary}{bg=UFSRed,fg=white}
+\setbeamercolor{palette quaternary}{bg=UFSGray,fg=white}
+
+% Title page colors
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{date}{fg=white}
+
+% Frame title color
+\setbeamercolor{frametitle}{fg=UFSBlue,bg=white}
+\setbeamercolor{framesubtitle}{fg=UFSGray}
+
+% Block colors
+\setbeamercolor{block title}{bg=UFSBlue,fg=white}
+\setbeamercolor{block body}{bg=UFSLightGray,fg=black}
+\setbeamercolor{block title alerted}{bg=UFSRed,fg=white}
+\setbeamercolor{block body alerted}{bg=UFSLightGray,fg=black}
+\setbeamercolor{block title example}{bg=UFSYellow,fg=black}
+\setbeamercolor{block body example}{bg=UFSLightGray,fg=black}
+
+% Item colors
+\setbeamercolor{item}{fg=UFSBlue}
+\setbeamercolor{subitem}{fg=UFSYellow}
+\setbeamercolor{subsubitem}{fg=UFSRed}
+
+% Table of contents colors
+\setbeamercolor{section in toc}{fg=UFSBlue}
+\setbeamercolor{subsection in toc}{fg=UFSGray}
+
+% Footer colors
+\setbeamercolor{footline}{fg=UFSGray,bg=UFSLightGray}
+
+\mode<all>
