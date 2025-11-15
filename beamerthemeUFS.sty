@@ -21,34 +21,37 @@
 
 % Frame title template with logos
 \setbeamertemplate{frametitle}{
-  \vspace{0.5cm}
-  
   % Add logos in the header
   \begin{tikzpicture}[remember picture,overlay]
     % UFS Logo (right side)
-    \node[anchor=north east,inner sep=0.35cm] at (current page.north east) {
-      \includegraphics[height=0.8cm]{ufs_monograma_positivo.png}
+    \node[anchor=north east,inner sep=0.1cm] at (current page.north east) {
+      \includegraphics[height=0.04\paperheight]{ufs_monograma_positivo.png}
     };
     
     % Department Logo (left side, if defined)
     \ifx\@departmentlogo\@empty\else
-      \node[anchor=north west,inner sep=0.3cm] at (current page.north west) {
-        \includegraphics[height=1cm]{\@departmentlogo}
+      \node[anchor=north west,inner sep=0.1cm] at (current page.north west) {
+        \includegraphics[height=0.04\paperheight]{\@departmentlogo}
       };
     \fi
   \end{tikzpicture}
   
-  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm,dp=0.3cm,leftskip=0.5cm]{frametitle}
+  \begin{beamercolorbox}[
+    wd=\paperwidth,
+    leftskip=0.02\paperwidth,
+    rightskip=0.02\paperwidth,
+    sep=0.01\paperheight
+  ]{frametitle}
     \usebeamerfont{frametitle}\insertframetitle
     \ifx\insertframesubtitle\@empty\else
-      \par\usebeamerfont{framesubtitle}\insertframesubtitle
+      \par\vspace{0.005\paperheight}
+      \usebeamerfont{framesubtitle}\insertframesubtitle
     \fi
   \end{beamercolorbox}
-  \vspace{-0.2cm}
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.05cm]{palette primary}
+  
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.003\paperheight]{palette primary}
   \end{beamercolorbox}
 }
-
 % Title page template
 \setbeamertemplate{title page}{
   % Background

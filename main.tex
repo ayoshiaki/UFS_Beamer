@@ -5,11 +5,11 @@
 
 % Additional packages
 \usepackage[utf8]{inputenc}
-\usepackage[portuguese]{babel}
+\usepackage{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{listings}
+% \usepackage{listings}
 
 % Presentation information
 \title{Título da Apresentação}
@@ -119,7 +119,7 @@
 \begin{frame}{Visualização dos Dados}
   \begin{center}
     % Placeholder for image
-    \includegraphics[width=0.7\textwidth]{example-image}
+    % \includegraphics[width=0.7\textwidth]{example-image}
     
     \vspace{0.3cm}
     {\small Figura 1: Descrição da imagem ou gráfico apresentado.}
@@ -202,8 +202,8 @@
   \end{block}
 \end{frame}
 
-\begin{frame}{Exemplo de Código}
-  \begin{lstlisting}[language=Python,basicstyle=\tiny\ttfamily]
+\begin{frame}[fragile]{Exemplo de Código}
+\begin{verbatim}
 def calcular_resultado(dados):
     """
     Funcao para processar dados e 
@@ -216,7 +216,7 @@ def calcular_resultado(dados):
 valores = [1, 2, 3, 4, 5]
 media = calcular_resultado(valores)
 print(f"Resultado: {media}")
-  \end{lstlisting}
+\end{verbatim}
 \end{frame}
 
 \begin{frame}[plain,noframenumbering]
