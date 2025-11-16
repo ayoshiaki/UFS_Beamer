@@ -21,21 +21,8 @@
 
 % Frame title template with logos
 \setbeamertemplate{frametitle}{
-  % Add logos in the header
-  \begin{tikzpicture}[remember picture,overlay]
-    % UFS Logo (right side)
-    \node[anchor=north east,inner sep=0.1cm] at (current page.north east) {
-      \includegraphics[height=0.07\paperheight]{ufs_monograma_positivo.png}
-    };
-    
-    % Department Logo (left side, if defined)
-    \ifx\@departmentlogo\@empty\else
-      \node[anchor=north west,inner sep=0.1cm] at (current page.north west) {
-        \includegraphics[height=0.07\paperheight]{\@departmentlogo}
-      };
-    \fi
-  \end{tikzpicture}
-  
+ 
+  \vspace{0.5cm}
   \begin{beamercolorbox}[
     wd=\paperwidth,
     leftskip=0.02\paperwidth,
@@ -51,6 +38,24 @@
   
   \begin{beamercolorbox}[wd=\paperwidth,ht=0.003\paperheight]{palette primary}
   \end{beamercolorbox}
+
+  \vspace{0cm}
+
+  % Add logos in the header
+  \begin{tikzpicture}[remember picture,overlay]
+    % UFS Logo (right side)
+    \node[anchor=north east,inner sep=0.1cm] at (current page.north east) {
+      \includegraphics[height=0.1\paperheight]{ufs_monograma_positivo.png}
+    };
+    
+    % Department Logo (left side, if defined)
+    \ifx\@departmentlogo\@empty\else
+      \node[anchor=north west,inner sep=0.1cm] at (current page.north west) {
+        \includegraphics[height=0.07\paperheight]{\@departmentlogo}
+      };
+    \fi
+  \end{tikzpicture}
+ 
 }
 % Title page template
 \setbeamertemplate{title page}{
@@ -106,7 +111,7 @@
 
 % Footline template with logos
 \setbeamertemplate{footline}{
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.6cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{footline}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.4cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{footline}
     \usebeamerfont{footline}
     \insertshortauthor\hfill\insertframenumber/\inserttotalframenumber
   \end{beamercolorbox}
