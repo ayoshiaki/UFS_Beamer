@@ -1,3 +1,4 @@
+% -*- coding: utf-8 -*-
 \documentclass[aspectratio=169]{beamer}
 
 % Use the UFS theme
@@ -11,8 +12,11 @@
 \usepackage{booktabs}
 \usepackage{listings}
 \usepackage{xcolor}
-
+\usepackage{clrscode3e}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.multipart, arrows.meta, shadows, fit,mindmap, chains, decorations.pathreplacing, shapes.geometric, calc} 
 % Configuração do listings para código
+
 \definecolor{codegreen}{rgb}{0,0.6,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
 \definecolor{codepurple}{rgb}{0.58,0,0.82}
@@ -36,289 +40,2106 @@
     showtabs=false,                  
     tabsize=2,
     frame=single,
-    rulecolor=\color{gray}
+    rulecolor=\color{gray},
+    extendedchars=true,
+    basicstyle=\ttfamily\tiny,
+    literate={ê}{{\^e}}1 {à}{{\`a}}1 {ú}{{\'u}}1 {õ}{{\~o}}1 {ó}{{\'o}}1 {í}{{\'i}}1 {á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ã}{{\~a}}1 {ç}{{\c{c}}}1
 }
 
 \lstset{style=mystyle}
 
 % Presentation information
-\title{Título da Apresentação}
-\subtitle{Subtítulo (opcional)}
-\author{Seu Nome}
+\title{Programação GUI}
+\subtitle{Programação Orientada a Objetos}
+\author[André Y. Kashiwabara <andreyoshiaki@dcomp.ufs.br>]{Prof. Dr. André Yoshiaki Kashiwabara}
 \institute{Universidade Federal de Sergipe}
 \date{\today}
 
+
+
+
 \begin{document}
 
-% Title page
 \begin{frame}[plain,noframenumbering]
-  \titlepage
+    \titlepage
 \end{frame}
-
-% Table of contents
-\begin{frame}{Sumário}
-  \tableofcontents
-\end{frame}
-
-% Section 1
-\section{Introdução}
-
-\begin{frame}{Introdução}
-  \begin{itemize}
-    \item Primeiro ponto importante
-    \item Segundo ponto com sub-itens:
+% Frame 1: O Problema do AWT
+\begin{frame}{As Origens do Swing: O Problema do AWT}
     \begin{itemize}
-      \item Sub-item A
-      \item Sub-item B
+        \item \textbf{AWT (Abstract Window Toolkit):} O sistema original de GUI do Java.
+        \item \textbf{Componentes Pesados (Heavyweight):}
+            \begin{itemize}
+                \item Utilizam \textit{peers} (pares) nativos do Sistema Operacional.
+                \item Um botão AWT é, na verdade, um botão do Windows/Mac/Linux.
+            \end{itemize}
+        \item \textbf{Limitações:}
+            \begin{itemize}
+                \item \textit{Inconsistência:} A aparência e comportamento variam entre plataformas.
+                \item \textit{Rigidez:} Difícil de customizar (ex: componentes sempre opacos).
+                \item Quebra da filosofia ``Write once, run anywhere''.
+            \end{itemize}
     \end{itemize}
-    \item Terceiro ponto principal
-  \end{itemize}
 \end{frame}
 
-\begin{frame}{Contexto e Motivação}
-  \begin{columns}
-    \column{0.5\textwidth}
-    \textbf{Problema:}
-    \begin{itemize}
-      \item Descrição do problema
-      \item Desafios existentes
-      \item Necessidade de solução
-    \end{itemize}
-    
-    \column{0.5\textwidth}
-    \textbf{Solução proposta:}
-    \begin{itemize}
-      \item Abordagem inovadora
-      \item Benefícios esperados
-      \item Impacto potencial
-    \end{itemize}
-  \end{columns}
-\end{frame}
-
-% Section 2
-\section{Metodologia}
-
-\begin{frame}{Metodologia}
-  \begin{block}{Etapa 1: Planejamento}
-    Descrição das atividades de planejamento e definição de escopo.
-  \end{block}
-  
-  \begin{block}{Etapa 2: Desenvolvimento}
-    Implementação da solução proposta com as ferramentas adequadas.
-  \end{block}
-  
-  \begin{block}{Etapa 3: Validação}
-    Testes e validação dos resultados obtidos.
-  \end{block}
-\end{frame}
-
-\begin{frame}{Materiais e Métodos}
-  \begin{alertblock}{Importante}
-    Aspectos críticos do processo que merecem atenção especial.
-  \end{alertblock}
-  
-  \begin{exampleblock}{Exemplo}
-    Um exemplo concreto de aplicação do método proposto.
-  \end{exampleblock}
-\end{frame}
-
-% Section 3
-\section{Resultados}
-
-\begin{frame}{Resultados Principais}
-  \begin{enumerate}
-    \item Resultado 1: Descrição quantitativa
-    \item Resultado 2: Análise qualitativa
-    \item Resultado 3: Comparação com estado da arte
-  \end{enumerate}
-  
-  \vspace{0.5cm}
-  
-  \centering
-  \begin{tabular}{lcc}
-    \toprule
-    \textbf{Métrica} & \textbf{Antes} & \textbf{Depois} \\
-    \midrule
-    Eficiência & 45\% & 87\% \\
-    Precisão & 72\% & 95\% \\
-    Tempo & 120s & 35s \\
-    \bottomrule
-  \end{tabular}
-\end{frame}
-
-\begin{frame}{Visualização dos Dados}
-  \begin{center}
-    % Placeholder for image
-    % \includegraphics[width=0.7\textwidth]{example-image}
-    
-    \vspace{0.3cm}
-    {\small Figura 1: Descrição da imagem ou gráfico apresentado.}
-  \end{center}
-\end{frame}
-
-\begin{frame}{Equações e Fórmulas}
-  A equação fundamental do nosso modelo é:
-  
-  \begin{equation}
-    E = mc^2
-  \end{equation}
-  
-  \vspace{0.5cm}
-  
-  Também utilizamos a transformada de Fourier:
-  
-  \begin{equation}
-    F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} dt
-  \end{equation}
-\end{frame}
-
-% Section 4
-\section{Discussão}
-
-\begin{frame}{Discussão}
-  \begin{columns}
-    \column{0.5\textwidth}
-    \textbf{Pontos Fortes:}
-    \begin{itemize}
-      \item Alta precisão
-      \item Baixo custo
-      \item Fácil implementação
-    \end{itemize}
-    
-    \column{0.5\textwidth}
-    \textbf{Limitações:}
-    \begin{itemize}
-      \item Escala limitada
-      \item Dependência de dados
-      \item Necessita validação
-    \end{itemize}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Comparação com Trabalhos Relacionados}
-  \begin{table}
-    \centering
-    \caption{Comparação de diferentes abordagens}
-    \begin{tabular}{lccc}
-      \toprule
-      \textbf{Abordagem} & \textbf{Precisão} & \textbf{Custo} & \textbf{Tempo} \\
-      \midrule
-      Método A & 85\% & Alto & 100s \\
-      Método B & 78\% & Médio & 80s \\
-      Nossa proposta & 95\% & Baixo & 35s \\
-      \bottomrule
-    \end{tabular}
-  \end{table}
-\end{frame}
-
-% Section 5
-\section{Conclusão}
-
-\begin{frame}{Conclusões}
-  \begin{itemize}
-    \item Conclusão 1: Objetivo alcançado com sucesso
-    \item Conclusão 2: Resultados superiores ao esperado
-    \item Conclusão 3: Contribuição significativa para a área
-  \end{itemize}
-  
-  \vspace{1cm}
-  
-  \begin{block}{Trabalhos Futuros}
-    \begin{itemize}
-      \item Extensão para outros domínios
-      \item Otimização de performance
-      \item Validação em larga escala
-    \end{itemize}
-  \end{block}
-\end{frame}
-
-\begin{frame}[fragile]{Exemplo de Código Python}
-\begin{lstlisting}[language=Python, caption=Função para calcular média de dados]
-def calcular_resultado(dados):
-    """
-    Funcao para processar dados e 
-    retornar resultado
-    """
-    resultado = sum(dados) / len(dados)
-    return resultado
-
-# Exemplo de uso
-valores = [1, 2, 3, 4, 5]
-media = calcular_resultado(valores)
-print(f"Resultado: {media}")
-\end{lstlisting}
-\end{frame}
-
-\begin{frame}[fragile]{Algoritmo em C++}
-\begin{lstlisting}[language=C++, caption=Implementação de busca binária]
-#include <vector>
-#include <iostream>
-
-int buscaBinaria(std::vector<int>& arr, int target) {
-    int left = 0, right = arr.size() - 1;
-    
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
+% Frame 2: Comparativo Visual (TikZ)
+\begin{frame}[shrink]{Arquitetura: AWT vs Swing}
+    \begin{center}
+    \resizebox{0.9\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=2cm,
+        box/.style={rectangle, draw=blue!60, fill=blue!5, very thick, minimum size=10mm, rounded corners},
+        native/.style={rectangle, draw=red!60, fill=red!5, very thick, minimum size=10mm},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % AWT Flow
+        \node[box] (javaBtn) {Botão Java (AWT)};
+        \node[native, below of=javaBtn] (peer) {Peer Nativo (C/C++)};
+        \node[native, below of=peer] (os) {Sistema Operacional};
         
-        if (arr[mid] == target) {
-            return mid; // Elemento encontrado
-        }
+        \draw[arrow] (javaBtn) -- node[right] {\tiny Mapeia para} (peer);
+        \draw[arrow] (peer) -- (os);
         
-        if (arr[mid] < target) {
-            left = mid + 1;
-        } else {
-            right = mid - 1;
-        }
+        \node[above of=javaBtn, yshift=-1cm] {\textbf{AWT (Pesado)}};
+
+        % Swing Flow
+        \node[box, right of=javaBtn, xshift=4cm] (swingBtn) {Botão Java (Swing)};
+        \node[box, below of=swingBtn, yshift=-2cm] (jvm) {Renderização Java (Graphics)};
+        
+        \draw[arrow] (swingBtn) -- node[right] {\tiny Desenhado por} (jvm);
+        
+        \node[above of=swingBtn, yshift=-1cm] {\textbf{Swing (Leve)}};
+        
+        % Cross connection visualization
+        \path (os) -- node[yshift=-0.5cm] {\textit{O Swing desenha pixels, o AWT cria janelas nativas}} (jvm);
+
+    \end{tikzpicture}
     }
+    \end{center}
+\end{frame}
+
+% Frame 3: A Solução Swing
+\begin{frame}{A Solução Swing}
+    \begin{block}{Histórico}
+        \begin{itemize}
+            \item Introduzido em 1997 como parte das \textbf{JFC} (Java Foundation Classes).
+            \item Integrado totalmente a partir do Java 1.2.
+        \end{itemize}
+    \end{block}
+
+    \begin{alertblock}{Relação com AWT}
+        O Swing \textbf{não} substitui o AWT completamente. Ele é construído sobre o AWT:
+        \begin{itemize}
+            \item Usa o mesmo mecanismo de tratamento de eventos.
+            \item Usa janelas de nível superior do AWT para hospedar componentes Swing.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% Frame 4: Características Chave
+\begin{frame}{Características Chave do Swing}
+    O Swing resolve os problemas do AWT através de dois pilares:
+
+    \vspace{0.5cm}
     
-    return -1; // Elemento nao encontrado
+    \begin{enumerate}
+        \item \textbf{Componentes Leves (Lightweight):}
+            \begin{itemize}
+                \item Escritos inteiramente em Java.
+                \item Não possuem \textit{peers} nativos diretos.
+                \item Mais eficientes e flexíveis (suportam transparência, formas não retangulares).
+            \end{itemize}
+            
+        \item \textbf{Pluggable Look and Feel (PLAF):}
+            \begin{itemize}
+                \item Separação entre a Lógica (Model) e a Renderização (View/Controller).
+                \item A aparência pode ser trocada dinamicamente sem alterar o código da aplicação.
+            \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% Frame 5: Exemplo de Código Java
+\begin{frame}[fragile,shrink]{Exemplo: Pluggable Look and Feel}
+    O código abaixo demonstra como alterar a aparência de uma aplicação Swing para se assemelhar ao sistema nativo ou usar o estilo padrão ``Nimbus''.
+
+\begin{lstlisting}[language=Java, basicstyle=\tiny\ttfamily, keywordstyle=\color{blue}]
+import javax.swing.*;
+
+public class LookAndFeelDemo {
+    public static void main(String[] args) {
+        try {
+            // Tenta definir o Look and Feel para "Nimbus"
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+            // Ou usar o estilo do Sistema Operacional:
+            // UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // Criação simples de janela
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Exemplo Swing");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.add(new JButton("Sou um Botão Swing Leve!"));
+            frame.setSize(300, 200);
+            frame.setVisible(true);
+        });
+    }
 }
 \end{lstlisting}
 \end{frame}
 
-\begin{frame}[fragile]{Código JavaScript}
-\begin{lstlisting}[language=Java, caption=Processamento de dados com map/reduce]
-// Processamento de dados de vendas
-const vendas = [
-    { produto: 'A', valor: 100 },
-    { produto: 'B', valor: 250 },
-    { produto: 'A', valor: 150 }
-];
+% Frame 1: O Conceito MVC Geral
+\begin{frame}{A Conexão MVC}
+    Todo componente visual possui três aspectos fundamentais:
+    \begin{enumerate}
+        \item \textbf{Visualização (Look):} Como ele é renderizado na tela.
+        \item \textbf{Interação (React):} Como ele responde ao usuário.
+        \item \textbf{Estado (State):} Os dados associados ao componente.
+    \end{enumerate}
+    
+    \vspace{0.5cm}
+    
+    \begin{block}{Arquitetura MVC (Model-View-Controller)}
+        \begin{itemize}
+            \item \textbf{Model:} Guarda o estado (ex: está checado ou não?).
+            \item \textbf{View:} Desenha o componente baseado no estado.
+            \item \textbf{Controller:} Processa eventos (cliques) e atualiza o Model.
+        \end{itemize}
+    \end{block}
+\end{frame}
 
-// Calcular total por produto
-const totalPorProduto = vendas
-    .reduce((acc, venda) => {
-        acc[venda.produto] = (acc[venda.produto] || 0) + venda.valor;
-        return acc;
-    }, {});
+% Frame 2: Diagrama Comparativo (TikZ)
+\begin{frame}{MVC Clássico vs Swing Model-Delegate}
+    \begin{center}
+    \resizebox{0.95\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        box/.style={rectangle, draw=black, thick, minimum size=12mm, rounded corners},
+        group/.style={rectangle, draw=red!80, dashed, thick, inner sep=10pt, label=above:\textbf{\textcolor{red}{UI Delegate}}},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % Classic MVC
+        \node at (0, 4) {\textbf{MVC Clássico}};
+        \node[box, fill=blue!10] (m1) at (0, 2.5) {Model};
+        \node[box, fill=green!10] (v1) at (-2, 0.5) {View};
+        \node[box, fill=orange!10] (c1) at (2, 0.5) {Controller};
+        
+        \draw[arrow] (c1) -- node[right, font=\tiny] {Atualiza} (m1);
+        \draw[arrow] (m1) -- node[left, font=\tiny] {Notifica} (v1);
+        \draw[arrow] (v1) -- node[below, font=\tiny] {User Input} (c1);
 
-console.log(totalPorProduto); // { A: 250, B: 250 }
+        % Swing Model-Delegate
+        \node at (7, 4) {\textbf{Swing (Model-Delegate)}};
+        \node[box, fill=blue!10] (m2) at (5, 1.5) {Model};
+        
+        % Delegate Group
+        \node[box, fill=green!10] (v2) at (9, 2.2) {View};
+        \node[box, fill=orange!10] (c2) at (9, 0.8) {Controller};
+        
+        % Box around View/Controller
+        \node[group, fit=(v2) (c2)] (delegate) {};
+        
+        \draw[arrow, <->] (m2) -- node[above, font=\tiny] {Sincronização} (delegate);
+        
+        \node[below of=m2, yshift=-1cm, font=\small] {Interfaces (ex: ButtonModel)};
+        \node[below of=delegate, yshift=-0.6cm, font=\small] {Classes (ex: ButtonUI)};
+
+    \end{tikzpicture}
+    }
+    \end{center}
+\end{frame}
+
+% Frame 3: A Abordagem do Swing
+\begin{frame}{Swing: Arquitetura Model-Delegate}
+    O Swing utiliza uma versão modificada do MVC:
+    
+    \begin{itemize}
+        \item \textbf{Motivação:} A separação excessiva entre View e Controller não é prática para widgets desktop.
+        \item \textbf{UI Delegate:} Combina a \textit{View} e o \textit{Controller} em uma única entidade lógica.
+    \end{itemize}
+
+    \begin{alertblock}{Vantagens}
+        \begin{itemize}
+            \item \textbf{Pluggable Look and Feel:} O \textit{UI Delegate} pode ser trocado dinamicamente.
+            \item \textbf{Separação do Modelo:} É possível alterar os dados (Model) sem se preocupar com a renderização visual.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% Frame 4: Implementação no Código
+\begin{frame}{Implementação Técnica}
+    Para suportar essa arquitetura, os componentes Swing possuem dois objetos principais:
+    
+    \vspace{0.5cm}
+    
+    \begin{enumerate}
+        \item \textbf{O Modelo (Interfaces):}
+            \begin{itemize}
+                \item Define o estado e o comportamento dos dados.
+                \item Exemplo: \texttt{ButtonModel}, \texttt{ListModel}.
+            \end{itemize}
+            
+        \item \textbf{O UI Delegate (Classes):}
+            \begin{itemize}
+                \item Herda de \texttt{ComponentUI}.
+                \item Gerencia o desenho e a entrada do mouse/teclado.
+                \item Exemplo: \texttt{ButtonUI}, \texttt{BasicButtonUI}.
+            \end{itemize}
+    \end{enumerate}
+    
+    \footnotetext{Geralmente, o programador interage com o Componente (JSometing) e o Modelo, raramente com o UI Delegate diretamente.}
+\end{frame}
+
+% Frame 1: Definições Básicas
+\begin{frame}{Componentes e Contêineres}
+    Uma GUI Swing é formada por dois conceitos chave:
+    
+    \vspace{0.5cm}
+    
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{block}{Componente}
+            \begin{itemize}
+                \item Um controle visual independente.
+                \item Ex: \texttt{JButton}, \texttt{JSlider}.
+                \item Herda de \texttt{JComponent} (geralmente).
+            \end{itemize}
+        \end{block}
+        
+        \column{0.5\textwidth}
+        \begin{block}{Contêiner}
+            \begin{itemize}
+                \item Um componente especial que agrupa outros.
+                \item Todo componente deve estar dentro de um contêiner para aparecer.
+                \item Define a \textbf{Hierarquia de Contenção}.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+    
+    \vspace{0.5cm}
+    \textbf{Nota:} Tecnicamente, \textit{todo} contêiner é também um componente.
+\end{frame}
+
+% Frame 2: A Classe JComponent
+\begin{frame}{A Classe JComponent}
+    \begin{itemize}
+        \item Base para quase todos os componentes Swing (exceto Top-Level).
+        \item Herda de \texttt{java.awt.Container} e \texttt{java.awt.Component}.
+        \item Fornece funcionalidades exclusivas do Swing (PLAF, Tooltips, Key Bindings).
+        \item Nomenclatura: Todas as classes começam com \textbf{J} (ex: \texttt{JLabel}, \texttt{JPanel}).
+    \end{itemize}
+
+    \begin{table}[]
+        \centering
+        \footnotesize
+        \begin{tabular}{|l|l|l|}
+            \hline
+            \textbf{Controles} & \textbf{Texto} & \textbf{Contêineres Leves} \\ \hline
+            JButton & JTextField & JPanel \\ 
+            JCheckBox & JTextArea & JScrollPane \\ 
+            JSlider & JEditorPane & JTabbedPane \\ \hline
+        \end{tabular}
+        \caption{Exemplos de classes Swing}
+    \end{table}
+\end{frame}
+
+% Frame 3: Diagrama de Herança (TikZ)
+\begin{frame}[shrink]{Hierarquia de Classes: Top-Level vs Leves}
+    \begin{center}
+    \resizebox{0.9\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=1.2cm and 1cm,
+        classbox/.style={rectangle, draw=black, thick, minimum size=8mm, rounded corners, fill=white, align=center},
+        awt/.style={fill=red!10, draw=red!60},
+        swing/.style={fill=blue!10, draw=blue!60},
+        arrow/.style={->, >=stealth, thick}
+    ]
+        % AWT Base
+        \node[classbox, awt] (comp) {AWT Component};
+        \node[classbox, awt, below=of comp] (cont) {AWT Container};
+        \draw[arrow] (cont) -- (comp);
+
+        % Branch 1: Top Level (Heavyweight)
+        \node[classbox, awt, below left=1.5cm and 0.5cm of cont] (win) {AWT Window};
+        \node[classbox, swing, below=of win] (jframe) {\textbf{JFrame}\\(Top-Level / Pesado)};
+        
+        \draw[arrow] (win) -- (cont);
+        \draw[arrow] (jframe) -- (win);
+
+        % Branch 2: Lightweight
+        \node[classbox, swing, below right=1.5cm and 0.5cm of cont] (jcomp) {\textbf{JComponent}\\(Leve)};
+        
+        % JComponent Children
+        \node[classbox, swing, below left=1cm and -0.5cm of jcomp] (jbutton) {JButton};
+        \node[classbox, swing, below=1cm of jcomp] (jpanel) {JPanel};
+        \node[classbox, swing, below right=1cm and -0.5cm of jcomp] (jlabel) {JLabel};
+
+        \draw[arrow] (jcomp) -- (cont);
+        \draw[arrow] (jbutton) -- (jcomp);
+        \draw[arrow] (jpanel) -- (jcomp);
+        \draw[arrow] (jlabel) -- (jcomp);
+        
+        % Annotations
+        \node[right=0.2cm of jframe, text width=3cm, font=\scriptsize, color=red] {Não herda de JComponent!};
+        \node[right=0.2cm of jcomp, text width=3cm, font=\scriptsize, color=blue] {Suporta PLAF e Transparência};
+
+    \end{tikzpicture}
+    }
+    \end{center}
+\end{frame}
+
+% Frame 4: Tipos de Contêineres
+\begin{frame}{Tipos de Contêineres}
+    \begin{enumerate}
+        \item \textbf{Contêineres de Nível Superior (Top-Level):}
+            \begin{itemize}
+                \item \texttt{JFrame}, \texttt{JDialog}, \texttt{JApplet}, \texttt{JWindow}.
+                \item \textbf{Pesados (Heavyweight):} Gerenciados pelo Sistema Operacional.
+                \item Raiz obrigatória de qualquer hierarquia visual.
+            \end{itemize}
+            
+        \vspace{0.3cm}
+            
+        \item \textbf{Contêineres Leves (Lightweight):}
+            \begin{itemize}
+                \item \texttt{JPanel}, \texttt{JSplitPane}, \texttt{JTabbedPane}.
+                \item Herdam de \texttt{JComponent}.
+                \item Usados para organizar layouts e agrupar componentes.
+                \item Podem estar dentro de outros contêineres.
+            \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+% Frame 1: Introdução ao JRootPane
+\begin{frame}{Os Painéis de Nível Superior (JRootPane)}
+    Todo contêiner Top-Level (JFrame, JDialog, etc.) possui um \textbf{JRootPane} que gerencia uma pilha de painéis internos.
+    
+    \vspace{0.5cm}
+    A estrutura é composta por:
+    \begin{enumerate}
+        \item \textbf{Glass Pane (Painel de Vidro):} A camada superior, invisível por padrão.
+        \item \textbf{Layered Pane (Painel em Camadas):} Gerencia o posicionamento Z (profundidade).
+        \item \textbf{Content Pane (Painel de Conteúdo):} Onde seus botões e textos residem.
+        \item \textbf{Menu Bar (Opcional):} Barra de menus do sistema.
+    \end{enumerate}
+\end{frame}
+
+% Frame 2: Detalhes dos Painéis
+\begin{frame}[shrink]{Funções dos Painéis}
+    \begin{block}{Glass Pane (Topo)}
+        \begin{itemize}
+            \item Cobre toda a área do contêiner.
+            \item Útil para interceptar eventos de mouse globais ou desenhar "por cima" da interface (ex: animações de loading).
+            \item Por padrão é um JPanel transparente.
+        \end{itemize}
+    \end{block}
+
+    \begin{block}{Layered Pane (Meio)}
+        \begin{itemize}
+            \item Permite definir \textit{Z-Order} (quem fica na frente de quem).
+            \item Contém o \textbf{Content Pane} e a \textbf{Menu Bar}.
+        \end{itemize}
+    \end{block}
+    
+    \begin{alertblock}{Content Pane (Fundo/Principal)}
+        \begin{itemize}
+            \item É aqui que você trabalha 99\% do tempo.
+            \item \texttt{frame.add(botao)} adiciona o botão aqui.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% Frame 3: Diagrama Visual das Camadas (TikZ)
+\begin{frame}[shrink]{Visualização da Estrutura JRootPane}
+    \begin{center}
+    \begin{tikzpicture}[
+        pane/.style={draw=black!70, line width=1.2pt, rounded corners=3pt},
+        label/.style={font=\small\bfseries},
+        desc/.style={font=\footnotesize, text width=3cm, align=left}
+    ]
+        % Espaçamento vertical entre camadas
+        \def\gap{2.8}
+        \def\w{4.5}
+        \def\h{2}
+        
+        % 4. Glass Pane (Topo)
+        \fill[red!15, pane, draw=red!70] (0,3*\gap) rectangle (\w,3*\gap+\h);
+        \node[label, red!70!black] at (\w/2, 3*\gap+\h+0.4) {Glass Pane};
+        \node[desc, red!60!black] at (\w+2.5, 3*\gap+\h/2) {
+            • Camada transparente\\
+            • Intercepta eventos\\
+            • Cobre tudo
+        };
+        
+        % 3. Menu Bar (Opcional)
+        \fill[orange!35, pane, draw=orange!80] (0,2*\gap) rectangle (\w,2*\gap+0.5);
+        \node[label, orange!80!black] at (\w/2, 2*\gap+0.25) {Menu Bar};
+        \node[desc, orange!70!black] at (\w+2.5, 2*\gap+0.25) {
+            • Barra de menus\\
+            • Opcional
+        };
+        
+        % 2. Content Pane (Principal)
+        \fill[green!25, pane, draw=green!60!black] (0,\gap) rectangle (\w,\gap+\h);
+        \node[label, green!60!black] at (\w/2, \gap+\h+0.4) {Content Pane};
+        \node[desc, green!50!black] at (\w+2.5, \gap+\h/2) {
+            • Área principal\\
+            • Adicione seus\\
+            \hspace{0.3cm}componentes aqui
+        };
+        
+        % Exemplo de componentes
+        \foreach \i in {0,1,2} {
+            \fill[blue!20, draw=blue!50, rounded corners=1pt] 
+                (0.3+\i*1.3, \gap+0.3) rectangle +(1,0.6);
+        }
+        
+        % 1. Layered Pane (Base)
+        \fill[blue!15, pane, draw=blue!60] (0,0) rectangle (\w,\h);
+        \node[label, blue!60!black] at (\w/2, \h+0.4) {Layered Pane};
+        \node[desc, blue!50!black] at (\w+2.5, \h/2) {
+            • Gerencia camadas\\
+            • Controla z-order
+        };
+        
+        % 0. JRootPane (Container)
+        \draw[dashed, gray!60, line width=1pt] (-0.3,-0.3) rectangle (\w+0.3,3*\gap+\h+0.3);
+        \node[font=\footnotesize, gray!70] at (\w/2, -0.7) {JRootPane (Container Base)};
+        
+        % Setas indicando hierarquia
+        \foreach \y in {0, \gap, 2*\gap, 3*\gap} {
+            \draw[->, >=stealth, thick, gray!50] (-1, \y+\h/2) -- (-0.4, \y+\h/2);
+        }
+        \node[font=\tiny, gray, rotate=90] at (-1.4, 1.5*\gap+\h/2) {Profundidade};
+        
+    \end{tikzpicture}
+    \end{center}
+    
+    \vspace{0.2cm}
+    \begin{block}{Dica importante}
+        Use \texttt{frame.getContentPane().add(componente)} para adicionar elementos à área verde!
+    \end{block}
+\end{frame}
+
+% Frame 1: Visão Geral
+\begin{frame}{Os Pacotes do Swing}
+    O Swing é um subsistema robusto organizado em diversos pacotes para manter a modularidade.
+    
+    \vspace{0.5cm}
+    
+    \begin{block}{O Pacote Principal: \texttt{javax.swing}}
+        \begin{itemize}
+            \item Deve ser importado em quase todos os programas Swing.
+            \item Contém os blocos de construção fundamentais:
+            \begin{itemize}
+                \item \texttt{JFrame}, \texttt{JPanel}
+                \item \texttt{JButton}, \texttt{JLabel}, \texttt{JCheckBox}
+            \end{itemize}
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% Frame 2: Organização dos Pacotes (TikZ)
+\begin{frame}[shrink]{Ecossistema de Pacotes Swing}
+    \begin{center}
+    \begin{tikzpicture}[
+        node distance=0.3cm,
+        box/.style={rectangle, rounded corners=4pt, draw=black!70, line width=1pt, 
+                    minimum width=3.2cm, minimum height=1.2cm, align=center, font=\small\bfseries},
+        core/.style={box, fill=blue!25, draw=blue!70},
+        sub/.style={box, fill=gray!15, draw=gray!60},
+        arrow/.style={->, >=stealth, thick, draw=gray!60},
+        desc/.style={font=\tiny, text width=2.8cm, align=center}
+    ]
+        
+        % Pacote central
+        \node[core, minimum width=4cm, minimum height=1.8cm, font=\large\bfseries] (core) 
+            {\textcolor{blue!80}{javax.swing}\\[0.2cm]{\normalsize\normalfont Componentes Core}};
+        
+        % Linha superior
+        \node[sub, fill=orange!20, draw=orange!70, above=1.5cm of core, xshift=-3.5cm] (event) 
+            {javax.swing\\[0.1cm].event};
+        \node[desc, below=0.05cm of event, text=orange!70!black] 
+            {Eventos específicos\\(ListSelection, etc)};
+        
+        \node[sub, fill=green!20, draw=green!70!black, above=1.5cm of core] (text) 
+            {javax.swing\\[0.1cm].text};
+        \node[desc, below=0.05cm of text, text=green!60!black] 
+            {Processamento\\texto/HTML/RTF};
+        
+        \node[sub, fill=red!20, draw=red!70, above=1.5cm of core, xshift=3.5cm] (plaf) 
+            {javax.swing\\[0.1cm].plaf};
+        \node[desc, below=0.05cm of plaf, text=red!70!black] 
+            {Look \& Feel\\(Metal, Nimbus)};
+        
+        % Linha inferior
+        \node[sub, fill=purple!20, draw=purple!70, below=1.5cm of core, xshift=-3.5cm] (border) 
+            {javax.swing\\[0.1cm].border};
+        \node[desc, below=0.05cm of border, text=purple!70!black] 
+            {Bordas\\customizadas};
+        
+        \node[sub, fill=cyan!25, draw=cyan!70!black, below=1.5cm of core] (table) 
+            {javax.swing\\[0.1cm].table/tree};
+        \node[desc, below=0.05cm of table, text=cyan!70!black] 
+            {Componentes de\\dados complexos};
+        
+        \node[sub, fill=teal!20, draw=teal!70!black, below=1.5cm of core, xshift=3.5cm] (undo) 
+            {javax.swing\\[0.1cm].undo};
+        \node[desc, below=0.05cm of undo, text=teal!70!black] 
+            {Sistema\\Undo/Redo};
+        
+        % Setas conectando ao core
+        \draw[arrow, orange!60] (event) -- (core);
+        \draw[arrow, green!60] (text) -- (core);
+        \draw[arrow, red!60] (plaf) -- (core);
+        \draw[arrow, purple!60] (border) -- (core);
+        \draw[arrow, cyan!60] (table) -- (core);
+        \draw[arrow, teal!60] (undo) -- (core);
+        
+    \end{tikzpicture}
+    \end{center}
+    
+    \vspace{0.3cm}
+    \begin{block}{Pacote Principal}
+        \texttt{javax.swing} contém todos os componentes visuais básicos: 
+        JButton, JLabel, JTextField, JFrame, etc.
+    \end{block}
+\end{frame}
+% Frame 3: Detalhes dos Pacotes Auxiliares
+\begin{frame}{Pacotes Auxiliares Importantes}
+    Além do núcleo, o Swing oferece especializações:
+    
+    \begin{itemize}
+        \item \textbf{\texttt{javax.swing.event}}: Define eventos e listeners específicos do Swing (diferentes de \texttt{java.awt.event}).
+        \item \textbf{\texttt{javax.swing.border}}: Classes para desenhar bordas sofisticadas ao redor de componentes.
+        \item \textbf{\texttt{javax.swing.table} \& \texttt{tree}}: Suporte avançado para manipulação de Tabelas e Árvores de dados.
+        \item \textbf{\texttt{javax.swing.text}}: Engine poderosa para manipulação de texto (suporta até HTML e RTF).
+    \end{itemize}
+\end{frame}
+
+% Frame 1: Introdução à Aplicação Swing
+\begin{frame}{Uma Aplicação Swing Simples}
+    Programas Swing diferem de programas de Console e AWT:
+    \begin{itemize}
+        \item Usam componentes próprios (prefixo \textbf{J}, ex: \texttt{JFrame}).
+        \item Possuem hierarquia de contêineres específica.
+        \item \textbf{Threading:} Possuem regras estritas de execução (Event Dispatch Thread).
+    \end{itemize}
+
+    \vspace{0.5cm}
+    
+    \begin{block}{Tipos de Programas Swing}
+        \begin{enumerate}
+            \item \textbf{Aplicações Desktop:} Rodam independentes (foco desta seção).
+            \item \textbf{Applets:} Rodam no navegador (tecnologia legada).
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+% Frame 2: Componentes Utilizados
+\begin{frame}{Componentes Básicos do Exemplo}
+    O exemplo utiliza dois componentes fundamentais:
+
+    \vspace{0.5cm}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{alertblock}{JFrame (Container)}
+            \begin{itemize}
+                \item Contêiner de nível superior (Top-Level).
+                \item Representa a "Janela" do sistema operacional.
+                \item Essencial para aplicações desktop.
+            \end{itemize}
+        \end{alertblock}
+
+        \column{0.5\textwidth}
+        \begin{exampleblock}{JLabel (Componente)}
+            \begin{itemize}
+                \item O componente mais simples.
+                \item \textbf{Passivo:} Apenas exibe texto ou ícone.
+                \item Não interage com cliques do usuário (por padrão).
+            \end{itemize}
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[fragile,shrink=10]
+	\frametitle{SwingDemo.java}
+	\begin{columns}[T]
+		\begin{column}{0.52\textwidth}
+\begin{lstlisting}[language=Java, basicstyle=\tiny\ttfamily, keywordstyle=\color{blue}, commentstyle=\color{green!60!black}, numbers=left, numberstyle=\tiny\color{gray}]
+import javax.swing.*;
+
+public class SwingDemo {
+    SwingDemo() {
+        JFrame jfrm = new JFrame(
+            "Uma Aplicação Swing Simples");
+        jfrm.setSize(275, 100);
+        jfrm.setDefaultCloseOperation(
+            JFrame.EXIT_ON_CLOSE);
+        JLabel jlab = new JLabel(
+            " Swing define a moderna GUI Java.");
+        jfrm.add(jlab);
+        jfrm.setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(
+            new Runnable() {
+                public void run() {
+                    new SwingDemo();
+                }
+            });
+    }
+}
 \end{lstlisting}
+		\end{column}
+		
+		\begin{column}{0.45\textwidth}
+			\begin{center}
+				\includegraphics[width=0.9\textwidth]{janela.png}
+			\end{center}
+			
+			\vspace{0.3cm}
+			\begin{block}{Pontos-chave}
+				\footnotesize
+				\begin{itemize}
+					\item \texttt{JFrame}: janela principal
+					\item \texttt{setDefaultCloseOperation}: comportamento ao fechar
+					\item \texttt{invokeLater}: thread-safe
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
 \end{frame}
 
-\begin{frame}[plain,noframenumbering]
-  \begin{center}
-    \vspace{2cm}
-    {\Huge Obrigado!}
-    
-    \vspace{1cm}
-    
-    {\Large Perguntas?}
-    
-    \vspace{1.5cm}
-    
-    \texttt{seu.email@ufs.br}
-  \end{center}
+% Frame 1: Introdução ao Tratamento de Eventos
+\begin{frame}{Tratamento de Eventos no Swing}
+    \begin{itemize}
+        \item \textbf{Componentes Passivos (ex: JLabel):} Apenas exibem dados, não geram eventos de entrada.
+        \item \textbf{Componentes Interativos (ex: JButton):} Respondem ao usuário e geram eventos.
+    \end{itemize}
+
+    \vspace{0.5cm}
+
+    \begin{block}{Mecanismo Unificado}
+        O Swing utiliza o mesmo mecanismo do AWT:
+        \textbf{Delegation Event Model} (Modelo de Delegação de Eventos).
+    \end{block}
 \end{frame}
 
-\begin{frame}[allowframebreaks]{Referências}
-  \begin{thebibliography}{99}
-    \bibitem{ref1} Autor 1, A. (2023). \textit{Título do Artigo}. Revista Científica, 10(2), 123-145.
+% Frame 2: Diagrama do Modelo de Delegação (TikZ)
+\begin{frame}{O Modelo de Delegação de Eventos}
+    \begin{center}
+    \resizebox{0.9\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=2cm,
+        box/.style={rectangle, draw=blue!80, fill=blue!5, very thick, minimum size=10mm, rounded corners, align=center},
+        event/.style={circle, draw=red!80, fill=red!5, thick, minimum size=1.5cm, align=center},
+        arrow/.style={->, >=stealth, very thick, black!70}
+    ]
+        % Nodes
+        \node[box] (source) {Fonte (Source)\\ \textit{JButton}};
+        \node[event, right of=source, xshift=3cm] (obj) {Evento\\ \textit{ActionEvent}};
+        \node[box, right of=obj, xshift=3cm] (listener) {Ouvinte (Listener)\\ \textit{ActionListener}};
+
+        % Arrows
+        \draw[arrow] (source) -- node[above] {\small 1. Gera} (obj);
+        \draw[arrow] (obj) -- node[above] {\small 2. Notifica} (listener);
+        
+        % Feedback loop
+        \draw[arrow, dashed, bend left=45] (listener) to node[below] {\small 3. Reage (Código)} (source);
+
+        % Annotations
+        \node[below of=source, yshift=0.5cm] {\small User Clica};
+        \node[below of=listener, yshift=0.5cm] {\small Lógica do App};
+
+    \end{tikzpicture}
+    }
+    \end{center}
     
-    \bibitem{ref2} Autor 2, B. \& Autor 3, C. (2022). \textit{Livro sobre o Tema}. Editora Acadêmica.
+    \footnotesize
+    A \textbf{Fonte} delega o processamento para o \textbf{Ouvinte} registrado.
+\end{frame}
+
+% Frame 3: Pacotes de Eventos
+\begin{frame}{Onde estão os Eventos?}
+    Como o Swing é construído sobre o AWT, os eventos estão divididos em dois pacotes principais:
+
+    \vspace{0.5cm}
+
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{alertblock}{java.awt.event}
+            Contém os eventos mais comuns e genéricos:
+            \begin{itemize}
+                \item \texttt{ActionEvent} (Cliques)
+                \item \texttt{MouseEvent} (Mouse)
+                \item \texttt{KeyEvent} (Teclado)
+            \end{itemize}
+        \end{alertblock}
+
+        \column{0.5\textwidth}
+        \begin{exampleblock}{javax.swing.event}
+            Contém eventos específicos de componentes complexos do Swing:
+            \begin{itemize}
+                \item \texttt{ListSelectionEvent}
+                \item \texttt{TableModelEvent}
+                \item \texttt{TreeSelectionEvent}
+            \end{itemize}
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+
+% Frame 1: Introdução à Pintura no Swing
+\begin{frame}{Pintura (Painting) no Swing}
+    O Swing permite desenhar diretamente na superfície de componentes (ex: criar gráficos, jogos, visualizações customizadas).
     
-    \bibitem{ref3} Autor 4, D. et al. (2024). Título da Conferência. \textit{Proceedings of Conference}, pp. 456-478.
-  \end{thebibliography}
+    \vspace{0.5cm}
+    
+    \begin{block}{Relação com AWT}
+        \begin{itemize}
+            \item O Swing utiliza as primitivas gráficas do AWT (\texttt{Graphics g}).
+            \item Métodos como \texttt{drawLine()}, \texttt{drawRect()}, \texttt{setColor()} são usados normalmente.
+            \item Porém, a \textbf{arquitetura} de chamada é diferente.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% Frame 2: AWT vs Swing
+\begin{frame}{Diferença Fundamental: AWT vs Swing}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \begin{alertblock}{Abordagem AWT (Legado)}
+            \begin{itemize}
+                \item Sobrescreve-se o método \textbf{\texttt{paint()}}.
+                \item Controle monolítico da renderização.
+            \end{itemize}
+        \end{alertblock}
+
+        \column{0.5\textwidth}
+        \begin{exampleblock}{Abordagem Swing}
+            \begin{itemize}
+                \item O método \texttt{paint()} divide a tarefa em 3 partes.
+                \item Sobrescreve-se \textbf{\texttt{paintComponent()}}.
+                \item Maior granularidade e suporte a bordas/filhos.
+            \end{itemize}
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+% Frame 3: Fluxo de Execução (TikZ)
+\begin{frame}[shrink]{O Fluxo de Pintura do Swing}
+    Quando o sistema solicita a renderização (\texttt{JComponent.paint()}), ele executa a seguinte sequência:
+
+    \begin{center}
+    \resizebox{0.9\textwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        process/.style={rectangle, draw=black, thick, minimum width=4cm, minimum height=1cm, rounded corners, fill=white},
+        arrow/.style={->, >=stealth, very thick, color=blue!70!black},
+        usercode/.style={fill=green!20, draw=green!60!black, very thick}
+    ]
+        % Main Paint Node
+        \node[process, fill=gray!20] (paint) {\textbf{1. paint(Graphics g)}};
+        
+        % Sub-methods
+        \node[process, usercode, below of=paint, yshift=-0.5cm] (comp) {\textbf{2. paintComponent(g)}};
+        \node[process, fill=blue!10, below of=comp] (border) {\textbf{3. paintBorder(g)}};
+        \node[process, fill=blue!10, below of=border] (child) {\textbf{4. paintChildren(g)}};
+        
+        % Connections
+        \draw[arrow] (paint) -- (comp);
+        \draw[arrow] (comp) -- (border);
+        \draw[arrow] (border) -- (child);
+        
+        % Annotations
+        \node[right of=comp, xshift=3.5cm, text width=4cm, font=\footnotesize] 
+            {\textcolor{green!40!black}{\textbf{Aqui entra seu código!}}\\Desenha o fundo e conteúdo.};
+            
+        \node[right of=border, xshift=3.5cm, text width=4cm, font=\footnotesize] 
+            {Desenha a borda (se houver).};
+            
+        \node[right of=child, xshift=3.5cm, text width=4cm, font=\footnotesize] 
+            {Desenha componentes filhos (botões, labels adicionados).};
+
+    \end{tikzpicture}
+    }
+    \end{center}
+\end{frame}
+
+\begin{frame}[fragile,shrink=5]{O Ciclo de Repintura (Repaint Cycle)}
+    A chamada ao \texttt{repaint()} não é imediata. Ela entra em uma fila de prioridade.
+    
+    \vspace{0.3cm}
+    \begin{center}
+    \begin{tikzpicture}[
+        node distance=0.8cm,
+        process/.style={
+            rectangle, draw=black!70, thick, 
+            text width=2.2cm,
+            minimum height=1.3cm,
+            rounded corners=3pt, 
+            align=center,
+            font=\scriptsize\bfseries
+        },
+        queue/.style={
+            rectangle, draw=gray!70, dashed, thick, 
+            text width=2.2cm,
+            minimum height=1.6cm, 
+            fill=gray!10, rounded corners=2pt,
+            align=center
+        },
+        arrow/.style={->, >=stealth, thick, draw=blue!70},
+        backarrow/.style={->, >=stealth, thick, draw=purple!60, dashed},
+        lbl/.style={font=\tiny, fill=white, inner sep=1pt}
+    ]
+        % Fluxo horizontal (5 etapas)
+        \node[process, fill=yellow!30] (user) {Ação do Usuário\\{\tiny (ex: clique)}};
+        
+        \node[process, fill=orange!30, right=of user] (code) 
+            {Atualiza Variáveis\\{\tiny chama \texttt{repaint()}}};
+        
+        \node[queue, right=of code] (q) {
+            \vspace{0.1cm}
+            {\scriptsize\bfseries Repaint Manager}\\[0.1cm]
+            {\tiny Event Queue}\\[0.2cm]
+            \tikz{\node[circle, fill=red!70, inner sep=2pt] {};}\\[-0.05cm]
+            {\tiny Pedido Pendente}
+        };
+        
+        \node[process, fill=green!30, right=of q] (sys) 
+            {Sistema chama\\{\tiny \texttt{paintComponent()}}};
+        
+        \node[process, fill=blue!20, right=of sys] (draw) 
+            {Desenha usando novas variáveis};
+        
+        % Setas do fluxo principal (ida)
+        \draw[arrow] (user) -- node[above, lbl] {1} (code);
+        \draw[arrow] (code) -- node[above, lbl] {2} (q);
+        \draw[arrow] (q) -- node[above, lbl] {3} (sys);
+        \draw[arrow] (sys) -- node[above, lbl] {4} (draw);
+        
+        % Seta de retorno (volta por baixo)
+        \draw[backarrow, line width=1.2pt] 
+            (draw.south) -- ++(0,-0.6) -| 
+            node[pos=0.25, below, font=\tiny, text=purple!70] {5: Tela Atualizada} 
+            (user.south);
+            
+    \end{tikzpicture}
+    \end{center}
+    
+    \vspace{0.2cm}
+    \begin{block}{Fluxo do Repaint}
+        \centering \scriptsize
+        \textbf{1} Evento $\to$ \textbf{2} Enfileira $\to$ \textbf{3} Processa (EDT) $\to$ 
+        \textbf{4} Renderiza $\to$ \textbf{5} Visualiza
+    \end{block}
+    
+    \begin{alertblock}{Importante}
+        \scriptsize O \texttt{repaint()} é \textbf{assíncrono} — não redesenha imediatamente!
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile,shrink]{Anti-Pattern vs. Pattern Correto}
+    \begin{columns}[T]
+        % Coluna Esquerda: O Jeito Errado
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Não Recomendado (Instável)}
+                Gera dados dentro do \texttt{paint}:
+            \end{alertblock}
+            \begin{lstlisting}[language=Java, basicstyle=\tiny\ttfamily]
+protected void paintComponent(Graphics g) {
+  super.paintComponent(g);
+  // ERRO: Logica aqui dentro!
+  // A cada resize, o desenho muda.
+  int x = rand.nextInt(100);
+  int y = rand.nextInt(100);
+  g.drawLine(0, 0, x, y);
+}
+            \end{lstlisting}
+            \vspace{0.2cm}
+            \small \textcolor{red}{$\times$ O desenho "pisca" ou muda sozinho ao redimensionar.}
+        \end{column}
+
+        % Coluna Direita: O Jeito Certo
+        \begin{column}{0.48\textwidth}
+            \begin{exampleblock}{Recomendado (Persistente)}
+                Separa Estado da Visão:
+            \end{exampleblock}
+            \begin{lstlisting}[language=Java, basicstyle=\tiny\ttfamily]
+// 1. Estado (Variável de Classe)
+int x = 50, y = 50;
+
+// 2. Evento (ex: Construtor ou Click)
+void updateData() {
+   x = rand.nextInt(100); // Muda estado
+   repaint();             // Pede desenho
+}
+
+// 3. Renderizacao (Apenas le)
+protected void paintComponent(Graphics g) {
+  super.paintComponent(g);
+  g.drawLine(0, 0, x, y); // Le estado
+}
+            \end{lstlisting}
+            \small \textcolor{green!60!black}{$\checkmark$ O desenho é estável e persiste.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Visão Geral dos Componentes Swing}
+    O Swing oferece um conjunto rico de componentes prontos para uso, permitindo alta customização sem necessidade de desenhar "do zero".
+    
+    \vspace{0.3cm}
+    \begin{block}{Lightweight (Leves)}
+        Todos os componentes abaixo herdam de \texttt{JComponent} e são renderizados inteiramente em Java (sem peso do SO):
+    \end{block}
+
+    \vspace{0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.33\textwidth}
+            \textbf{Botões:}
+            \begin{itemize} \small
+                \item \texttt{JButton}
+                \item \texttt{JToggleButton}
+                \item \texttt{JCheckBox}
+                \item \texttt{JRadioButton}
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.33\textwidth}
+            \textbf{Texto/Dados:}
+            \begin{itemize} \small
+                \item \texttt{JLabel}
+                \item \texttt{JTextField}
+                \item \texttt{JList}
+                \item \texttt{JTable}
+                \item \texttt{JTree}
+            \end{itemize}
+        \end{column}
+        
+        \begin{column}{0.33\textwidth}
+            \textbf{Contêineres:}
+            \begin{itemize} \small
+                \item \texttt{JScrollPane}
+                \item \texttt{JTabbedPane}
+                \item \texttt{JComboBox}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Classes Auxiliares Importantes}
+    Além dos componentes visuais, duas classes são fundamentais neste capítulo:
+    
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{\texttt{ButtonGroup}}: 
+        \begin{itemize}
+            \item Não é visível na tela.
+            \item Serve para agrupar logicamente botões de exclusão mútua (ex: \texttt{JRadioButton}).
+        \end{itemize}
+        
+        \item \textbf{\texttt{ImageIcon}}:
+        \begin{itemize}
+            \item Encapsula imagens (GIF, JPEG, PNG) para serem usadas dentro de botões ou labels.
+        \end{itemize}
+    \end{itemize}
+
+    \vspace{0.4cm}
+    \begin{alertblock}{Nota de Modernização (Java atual)}
+        O livro base utiliza \textbf{Applets} para os exemplos por serem mais curtos. 
+        \textbf{Atenção:} Applets foram removidos do Java moderno. Em nossas aulas, adaptaremos todos os exemplos para usar \texttt{JFrame}.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}[fragile]{JLabel e ImageIcon}
+    O \texttt{JLabel} é o componente mais simples do Swing. É considerado \textbf{passivo}, pois não responde a interações do usuário (como cliques ou foco).
+    
+    \vspace{0.3cm}
+    \begin{block}{Funcionalidades}
+        Exibe uma string curta de texto, uma imagem (ícone), ou ambos.
+    \end{block}
+
+    \vspace{0.2cm}
+    \textbf{Principais Construtores:}
+    \begin{itemize}
+        \item \texttt{JLabel(String text)}: Apenas texto.
+        \item \texttt{JLabel(Icon icon)}: Apenas icone.
+        \item \texttt{JLabel(String text, Icon icon, int align)}: Texto e ícone com alinhamento horizontal.
+    \end{itemize}
+    
+    \vspace{0.2cm}
+    \footnotesize
+    \textbf{Nota:} O alinhamento usa constantes de \texttt{SwingConstants} (ex: \texttt{LEFT}, \texttt{RIGHT}, \texttt{CENTER}, \texttt{LEADING}, \texttt{TRAILING}).
+\end{frame}
+
+\begin{frame}[fragile,shrink]{Manipulação Dinâmica}
+    Embora seja passivo, o conteúdo do \texttt{JLabel} pode ser alterado durante a execução do programa.
+    
+    \vspace{0.3cm}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \textbf{Setters (Modificadores):}
+            \begin{itemize}
+                \item \texttt{setText(String s)}
+                \item \texttt{setIcon(Icon i)}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \textbf{Getters (Acessores):}
+            \begin{itemize}
+                \item \texttt{getText()}
+                \item \texttt{getIcon()}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    
+    \vspace{0.5cm}
+    \begin{block}{ImageIcon}
+        Implementa a interface \texttt{Icon}. Carrega imagens de arquivos ou URLs.
+        \\ \texttt{ImageIcon img = new ImageIcon("arquivo.png");}
+    \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{JTextField}
+    O \texttt{JTextField} é o componente de texto mais utilizado no Swing. Ele permite a edição de \textbf{uma única linha} de texto.
+    
+    \vspace{0.3cm}
+    \begin{block}{Hierarquia e Modelo}
+        \begin{itemize}
+            \item Herda de \textbf{\texttt{JTextComponent}} (de onde vêm métodos como \texttt{copy}, \texttt{paste}, \texttt{setText}).
+            \item Utiliza a interface \textbf{\texttt{Document}} como seu modelo de dados (Model).
+        \end{itemize}
+    \end{block}
+
+    \vspace{0.2cm}
+    \textbf{Construtores Comuns:}
+    \begin{itemize}
+        \item \texttt{JTextField(int cols)}: Vazio, com largura aproximada de $N$ colunas.
+        \item \texttt{JTextField(String str)}: Inicializado com texto.
+        \item \texttt{JTextField(String str, int cols)}: Texto inicial e largura definida.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Eventos e Interação}
+    Como obter os dados ou reagir ao usuário?
+    
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item \textbf{\texttt{getText()}}: O método padrão para recuperar a String digitada.
+    \end{itemize}
+
+    \vspace{0.2cm}
+    \begin{block}{Principais Eventos}
+        \begin{enumerate}
+            \item \textbf{\texttt{ActionEvent}}: Disparado quando o usuário pressiona \textbf{ENTER}. É o evento mais comum para processar formulários.
+            \item \textbf{\texttt{CaretEvent}}: Disparado a cada movimento do cursor (caret) ou alteração na seleção. Útil para atualizações em tempo real (ex: contador de caracteres).
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+
+% Slide 1: Introdução aos Botões Swing
+\begin{frame}{Botões no Swing}
+    \begin{block}{Tipos de Botões}
+        O Swing define \textbf{quatro tipos} de botões:
+        \begin{itemize}
+            \item \texttt{JButton} — Botão de pressão (push button)
+            \item \texttt{JToggleButton} — Botão alternável (on/off)
+            \item \texttt{JCheckBox} — Caixa de seleção
+            \item \texttt{JRadioButton} — Botão de opção exclusiva
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{center}
+    \begin{tikzpicture}[
+        node distance=0.5cm and 1.5cm,
+        box/.style={rectangle, rounded corners=2pt, draw=black!70, thick,
+                    minimum width=2.5cm, minimum height=0.8cm, align=center,
+                    font=\small, fill=blue!10}
+    ]
+        % Hierarquia
+        \node[box, fill=orange!20, font=\small\bfseries] (abstract) {AbstractButton};
+        
+        \node[box, below left=of abstract, xshift=-1.5cm] (jbutton) {JButton};
+        \node[box, below left=of abstract, xshift=0.5cm] (jtoggle) {JToggleButton};
+        \node[box, below right=of abstract, xshift=-0.5cm] (jcheck) {JCheckBox};
+        \node[box, below right=of abstract, xshift=1.5cm] (jradio) {JRadioButton};
+        
+        % Setas
+        \draw[->, >=stealth, thick] (abstract) -- (jbutton);
+        \draw[->, >=stealth, thick] (abstract) -- (jtoggle);
+        \draw[->, >=stealth, thick] (abstract) -- (jcheck);
+        \draw[->, >=stealth, thick] (abstract) -- (jradio);
+        
+    \end{tikzpicture}
+    \end{center}
+    
+    \vspace{0.2cm}
+    \begin{alertblock}{Importante}
+        Todos herdam de \texttt{AbstractButton}, que estende \texttt{JComponent}.
+    \end{alertblock}
+\end{frame}
+
+% Slide 2: AbstractButton - Ícones
+\begin{frame}[fragile,shrink]{AbstractButton: Controle de Ícones}
+    A classe \texttt{AbstractButton} oferece métodos para controlar o comportamento dos botões.
+    
+    \vspace{0.3cm}
+    \begin{block}{Métodos para Definir Ícones}
+        \begin{lstlisting}[language=Java, basicstyle=\small\ttfamily]
+void setDisabledIcon(Icon di)   // Botão desabilitado
+void setPressedIcon(Icon pi)    // Botão pressionado
+void setSelectedIcon(Icon si)   // Botão selecionado
+void setRolloverIcon(Icon ri)   // Mouse sobre o botão
+        \end{lstlisting}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{block}{Métodos para Texto}
+        \begin{lstlisting}[language=Java, basicstyle=\small\ttfamily]
+String getText()           // Obtém o texto do botão
+void setText(String str)   // Define o texto do botão
+        \end{lstlisting}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item O modelo de todos os botões é definido pela interface \texttt{ButtonModel}
+        \item Botões geram \texttt{ActionEvent} quando pressionados
+    \end{itemize}
+\end{frame}
+
+% Slide 3: JButton - Construtores
+\begin{frame}[fragile,shrink]{JButton: Botão de Pressão}
+    \begin{block}{Definição}
+        \texttt{JButton} fornece a funcionalidade de um \textbf{botão de pressão} (push button).
+        Pode exibir um ícone, texto, ou ambos.
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{block}{Construtores}
+        \begin{lstlisting}[language=Java, basicstyle=\small\ttfamily]
+JButton(Icon icon)              // Apenas icone
+JButton(String str)             // Apenas texto
+JButton(String str, Icon icon)  // Texto e icone
+        \end{lstlisting}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{exampleblock}{Exemplo de Criação}
+        \begin{lstlisting}[language=Java, basicstyle=\small\ttfamily]
+// Botão com texto
+JButton btnSalvar = new JButton("Salvar");
+
+// Botão com ícone
+Icon icone = new ImageIcon("save.png");
+JButton btnIcone = new JButton(icone);
+
+// Botão com texto e ícone
+JButton btnCompleto = new JButton("Salvar", icone);
+        \end{lstlisting}
+    \end{exampleblock}
+\end{frame}
+
+% Slide 4: JButton - ActionEvent
+\begin{frame}[fragile,shrink]{JButton: Tratamento de Eventos}
+    Quando um botão é pressionado, um \texttt{ActionEvent} é gerado.
+    
+    \vspace{0.3cm}
+    \begin{block}{Action Command}
+        \begin{lstlisting}[language=Java, basicstyle=\small\ttfamily]
+// Define o comando de ação
+button.setActionCommand("SALVAR");
+
+// Obtém o comando de ação no evento
+String getActionCommand()
+        \end{lstlisting}
+    \end{block}
+    
+    \vspace{0.2cm}
+    \begin{alertblock}{Por que usar Action Command?}
+        \begin{itemize}
+            \item Por padrão, o action command é o texto do botão
+            \item Identifica qual botão foi pressionado
+            \item Útil quando há \textbf{múltiplos botões} na aplicação
+        \end{itemize}
+    \end{alertblock}
+    
+    \vspace{0.3cm}
+    \begin{exampleblock}{Exemplo}
+        \begin{lstlisting}[language=Java, basicstyle=\footnotesize\ttfamily]
+public void actionPerformed(ActionEvent e) {
+    String cmd = e.getActionCommand();
+    if (cmd.equals("SALVAR")) {
+        // Lógica de salvar
+    }
+}
+        \end{lstlisting}
+    \end{exampleblock}
+\end{frame}
+
+% Slide 6: Resumo
+\begin{frame}[shrink]{Resumo: Botões Swing}
+    \begin{block}{Conceitos Principais}
+        \begin{itemize}
+            \item \textbf{4 tipos de botões}: JButton, JToggleButton, JCheckBox, JRadioButton
+            \item Todos herdam de \texttt{AbstractButton}
+            \item Suportam ícones para diferentes estados
+            \item Geram \texttt{ActionEvent} quando acionados
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{block}{JButton Específico}
+        \begin{itemize}
+            \item Botão de pressão padrão (push button)
+            \item Aceita texto, ícone ou ambos
+            \item Use \texttt{setActionCommand()} para identificar botões
+            \item \texttt{getActionCommand()} no evento identifica a origem
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{alertblock}{Dica}
+        Compartilhe um único \texttt{ActionListener} entre múltiplos botões e 
+        use action commands para diferenciá-los!
+    \end{alertblock}
+\end{frame}
+
+
+% 1. JButton
+\begin{frame}[fragile]{JButton}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+// Criando um botão simples
+JButton btn = new JButton("Clique");
+
+// Adicionando um Listener
+btn.addActionListener(e -> {
+    System.out.println("Clicado!");
+});
+
+// Adicionando ao painel
+panel.add(btn);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jbutton.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 2. JCheckBox
+\begin{frame}[fragile]{JCheckBox}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+// Marcado por padrão
+JCheckBox chk = new JCheckBox("Aceito", true);
+
+// Verificando estado
+if (chk.isSelected()) {
+    System.out.println("Aceito!");
+}
+
+// ItemListener
+chk.addItemListener(e -> {
+    // Lógica de mudança
+});
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jcheckbox.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 3. JComboBox
+\begin{frame}[fragile]{JComboBox}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+String[] cores = {"Vermelho", "Verde"};
+
+// Criando a combo box
+JComboBox<String> cb = new JComboBox<>(cores);
+
+// Obtendo a seleção
+String sel = (String) cb.getSelectedItem();
+
+// Ação ao selecionar
+cb.addActionListener(e -> {
+    System.out.println(cb.getSelectedItem());
+});
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jcombobox.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 5. JList
+\begin{frame}[fragile]{JList}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+String[] data = {"Item 1", "Item 2"};
+
+// Lista simples
+JList<String> list = new JList<>(data);
+
+// Seleção única
+list.setSelectionMode(
+  ListSelectionModel.SINGLE_SELECTION);
+
+// Use ScrollPane!
+JScrollPane sc = new JScrollPane(list);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jlist.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 6. JRadioButton
+\begin{frame}[fragile]{JRadioButton}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+JRadioButton r1 = new JRadioButton("A");
+JRadioButton r2 = new JRadioButton("B");
+
+// Grupo (exclusividade mútua)
+ButtonGroup group = new ButtonGroup();
+group.add(r1);
+group.add(r2);
+
+panel.add(r1);
+panel.add(r2);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jradio.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 7. JScrollPane
+\begin{frame}[fragile]{JScrollPane}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+JTextArea area = new JTextArea(10, 20);
+
+// Adicionando barras de rolagem
+JScrollPane scroll = new JScrollPane(area);
+
+// Política da barra vertical
+scroll.setVerticalScrollBarPolicy(
+  JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+
+frame.add(scroll);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jscroll.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 8. JTabbedPane
+\begin{frame}[fragile]{JTabbedPane}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+JTabbedPane tabs = new JTabbedPane();
+
+// Adicionando abas
+tabs.addTab("Geral", new JPanel());
+tabs.addTab("Config", new JPanel());
+
+// Aba com tooltip
+tabs.addTab("Ajuda", icon, pnl, "Dica");
+
+frame.add(tabs);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jtabbed.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 9. JTable
+\begin{frame}[fragile]{JTable}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+String[] cols = {"ID", "Nome"};
+Object[][] dados = {
+    {1, "Ana"}, {2, "Bob"}
+};
+
+// Tabela simples
+JTable table = new JTable(dados, cols);
+
+// Necessário ScrollPane p/ cabeçalho
+frame.add(new JScrollPane(table));
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jtable.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 10. JTextField
+\begin{frame}[fragile]{JTextField}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+// Campo com 20 colunas
+JTextField tf = new JTextField(20);
+
+// Texto inicial
+tf.setText("Digite aqui...");
+
+// Obtendo texto
+String txt = tf.getText();
+
+// Listener de 'Enter'
+tf.addActionListener(e -> processar());
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=\textwidth]{jtextfield.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 11. JToggleButton
+\begin{frame}[fragile]{JToggleButton}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+JToggleButton tg = new JToggleButton("ON");
+
+tg.addItemListener(e -> {
+    if (tg.isSelected()) {
+        tg.setText("OFF");
+    } else {
+        tg.setText("ON");
+    }
+});
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=0.5\textwidth]{jtoggle1.png}
+
+		    \includegraphics[width=0.5\textwidth]{jtoggle2.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+
+% 12. JTree
+\begin{frame}[fragile]{JTree}
+    \begin{columns}
+        \column{0.45\textwidth}
+            \textbf{Exemplo de Código:}
+            \begin{lstlisting}
+// Nó raiz
+DefaultMutableTreeNode root = 
+    new DefaultMutableTreeNode("Raiz");
+
+// Nó filho
+DefaultMutableTreeNode child = 
+    new DefaultMutableTreeNode("Filho");
+
+root.add(child);
+
+// Criando a árvore
+JTree tree = new JTree(root);
+            \end{lstlisting}
+        
+        \column{0.5\textwidth}
+            \centering
+            \fbox{\begin{minipage}[c][5cm]{0.9\textwidth}
+                \centering \color{gray!70} 
+		    \includegraphics[width=0.5\textwidth]{jtree.png}
+            \end{minipage}}
+    \end{columns}
+\end{frame}
+% Slide 1: Introdução aos Layout Managers
+\begin{frame}{Entendendo Gerenciadores de Layout}
+    \begin{itemize}
+        \item \textbf{O que são:} Algoritmos que organizam automaticamente os componentes (botões, textos, etc.) dentro de um contêiner.
+        \item \textbf{Por que não posicionar manualmente?}
+        \begin{itemize}
+            \item É tedioso calcular pixels para muitos componentes.
+            \item O tamanho dos componentes nativos pode variar entre Sistemas Operacionais.
+            \item Dificuldade em lidar com o redimensionamento da janela.
+        \end{itemize}
+        \item \textbf{Mecanismo:}
+        \begin{itemize}
+            \item Cada \texttt{Container} possui um \texttt{LayoutManager}.
+            \item Definido via \texttt{setLayout(LayoutManager obj)}.
+            \item Para layout manual (não recomendado): \texttt{setLayout(null)}.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% Slide 2: FlowLayout - Conceito e Visualização
+\begin{frame}[fragile]{FlowLayout}
+    \begin{columns}
+        \begin{column}{0.6\textwidth}
+            \begin{itemize}
+                \item Gerenciador padrão para \textit{Applets} e \textit{Panels}.
+                \item \textbf{Comportamento:} Organiza os componentes em linha, um após o outro (fluxo de texto).
+                \item Quando a linha enche, passa para a próxima.
+                \item Alinhamento: \texttt{LEFT}, \texttt{CENTER}, \texttt{RIGHT}.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.7, transform shape]
+                \draw[thick] (0,0) rectangle (4,4);
+                \node at (2, -0.5) {Janela (Container)};
+                
+                % Componentes fluindo
+                \filldraw[fill=blue!20] (0.2, 3.2) rectangle (1.2, 3.8) node[midway] {1};
+                \filldraw[fill=blue!20] (1.4, 3.2) rectangle (2.4, 3.8) node[midway] {2};
+                \filldraw[fill=blue!20] (2.6, 3.2) rectangle (3.6, 3.8) node[midway] {3};
+                
+                % Quebra de linha
+                \filldraw[fill=blue!20] (0.2, 2.4) rectangle (1.8, 3.0) node[midway] {4 (Quebra)};
+                \filldraw[fill=blue!20] (2.0, 2.4) rectangle (3.0, 3.0) node[midway] {5};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+% Slide 3: Exemplo Java - FlowLayout
+\begin{frame}[fragile,shrink=5]{Exemplo Java: FlowLayout}
+    \begin{lstlisting}[language=Java, basicstyle=\ttfamily\footnotesize, keywordstyle=\color{blue}, numbers=left, numberstyle=\tiny\color{gray}]
+import javax.swing.*;
+import java.awt.*;
+
+public class FlowLayoutDemo extends JFrame {
+    
+    public FlowLayoutDemo() {
+        // Alinhamento à esquerda
+        setLayout(new FlowLayout(FlowLayout.LEFT));
+
+        add(new JButton("Windows"));
+        add(new JButton("Android"));
+        add(new JButton("Solaris"));
+        add(new JButton("Mac OS"));
+        
+        setSize(300, 150);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> 
+            new FlowLayoutDemo());
+    }
+}
+    \end{lstlisting}
+    \vspace{0.3cm}
+    \small \textbf{Nota:} Os componentes mantêm seu tamanho preferido (\textit{preferred size}).
+\end{frame}
+
+% Slide 4: BorderLayout - Conceito e Visualização
+\begin{frame}[fragile]{BorderLayout}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item Comum para janelas principais (\textit{JFrame}).
+                \item Divide o contêiner em 5 regiões geográficas.
+                \item \textbf{CENTER:} Ocupa todo o espaço restante.
+                \item \textbf{N/S/E/W:} Tamanho baseado no componente, esticado horizontal ou verticalmente.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.8, transform shape]
+                % Container principal
+                \draw[thick, rounded corners=2pt] (0,0) rectangle (5,4);
+                
+                % Regiões
+                \draw[fill=red!20, draw=black!50] (0,3.2) rectangle (5,4) 
+                    node[midway, font=\small\bfseries] {NORTH};
+                \draw[fill=red!20, draw=black!50] (0,0) rectangle (5,0.8) 
+                    node[midway, font=\small\bfseries] {SOUTH};
+                \draw[fill=green!20, draw=black!50] (0,0.8) rectangle (1,3.2) 
+                    node[midway, rotate=90, font=\small\bfseries] {WEST};
+                \draw[fill=green!20, draw=black!50] (4,0.8) rectangle (5,3.2) 
+                    node[midway, rotate=-90, font=\small\bfseries] {EAST};
+                \draw[fill=yellow!20, draw=black!50] (1,0.8) rectangle (4,3.2) 
+                    node[midway, font=\small\bfseries] {CENTER};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 5: Exemplo Java - BorderLayout
+\begin{frame}[fragile,shrink=5]{Exemplo Java: BorderLayout}
+    \begin{lstlisting}[language=Java, basicstyle=\ttfamily\footnotesize, keywordstyle=\color{blue}, numbers=left, numberstyle=\tiny\color{gray}]
+import javax.swing.*;
+import java.awt.*;
+
+public class BorderLayoutDemo extends JFrame {
+    
+    public BorderLayoutDemo() {
+        setLayout(new BorderLayout());
+
+        add(new JButton("Topo"), BorderLayout.NORTH);
+        add(new JLabel("Rodapé", JLabel.CENTER), 
+            BorderLayout.SOUTH);
+        add(new JButton("Dir"), BorderLayout.EAST);
+        add(new JButton("Esq"), BorderLayout.WEST);
+        
+        String msg = "O homem razoável se adapta ao mundo;\n"
+                   + "o homem irrazoável insiste em tentar\n"
+                   + "adaptar o mundo a si mesmo.";
+        add(new JTextArea(msg), BorderLayout.CENTER);
+        
+        setSize(400, 250);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> 
+            new BorderLayoutDemo());
+    }
+}
+    \end{lstlisting}
+    \vspace{0.2cm}
+    \small Note que o método \texttt{add} recebe a constante de região como segundo argumento.
+\end{frame}
+
+% Slide 6: Insets (Margens Internas)
+\begin{frame}[fragile]{Usando Insets (Margens)}
+    \begin{columns}[T]
+        \begin{column}{0.6\textwidth}
+            \begin{itemize}
+                \item \textbf{Objetivo:} Criar espaçamento (padding) entre as bordas do contêiner e seus componentes.
+                \item \textbf{Como usar:} Definir bordas vazias no painel usando \texttt{setBorder()}.
+                \item Alternativa moderna: \texttt{EmptyBorder} ou \texttt{BorderFactory}.
+            \end{itemize}
+            
+            \vspace{0.3cm}
+            \begin{alertblock}{Dica Moderna}
+                \footnotesize
+                No Swing, prefira usar \texttt{EmptyBorder} em vez de sobrescrever \texttt{getInsets()}.
+            \end{alertblock}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.6, transform shape]
+                % Borda externa (Janela)
+                \draw[thick, rounded corners=2pt] (0,0) rectangle (5,5);
+                \node[font=\small\bfseries] at (2.5, 4.5) {JFrame};
+                
+                % Área útil (após insets)
+                \draw[dashed, fill=gray!10] (1,1) rectangle (4,4);
+                \node[font=\small, align=center] at (2.5, 2.5) 
+                    {Área dos\\Componentes};
+                
+                % Setas indicando Insets
+                \draw[<->, red, thick] (0.5, 0) -- (0.5, 1) 
+                    node[midway, left, font=\tiny] {bottom};
+                \draw[<->, red, thick] (0, 2.5) -- (1, 2.5) 
+                    node[midway, above, font=\tiny] {left};
+                \draw[<->, red, thick] (4.5, 4) -- (4.5, 5) 
+                    node[midway, right, font=\tiny] {top};
+                \draw[<->, red, thick] (4, 2.5) -- (5, 2.5) 
+                    node[midway, below, font=\tiny] {right};
+            \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 7: Exemplo Java - Insets
+\begin{frame}[fragile,shrink=10]{Exemplo Java: Implementando Insets}
+    \begin{lstlisting}[language=Java, basicstyle=\ttfamily\footnotesize, keywordstyle=\color{blue}, numbers=left, numberstyle=\tiny\color{gray}]
+import javax.swing.*;
+import javax.swing.border.*;
+import java.awt.*;
+
+public class InsetsDemo extends JFrame {
+    
+    public InsetsDemo() {
+        // Cria um painel com margens
+        JPanel panel = new JPanel(new BorderLayout());
+        
+        // Define 10 pixels de margem em cada lado
+        panel.setBorder(BorderFactory.createEmptyBorder(
+            10, 10, 10, 10));  // top, left, bottom, right
+        
+        // Define fundo ciano para visualizar as margens
+        panel.setBackground(Color.CYAN);
+        
+        panel.add(new JButton("Topo"), BorderLayout.NORTH);
+        panel.add(new JButton("Esquerda"), BorderLayout.WEST);
+        panel.add(new JButton("Direita"), BorderLayout.EAST);
+        panel.add(new JButton("Rodapé"), BorderLayout.SOUTH);
+        panel.add(new JLabel("Centro", JLabel.CENTER), 
+            BorderLayout.CENTER);
+        
+        add(panel);
+        
+        setSize(400, 250);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new InsetsDemo());
+    }
+}
+    \end{lstlisting}
+    \vspace{0.2cm}
+    \small \textbf{EmptyBorder} é a forma moderna e recomendada de criar margens no Swing.
+\end{frame}
+
+% Slide 8: GridLayout - Conceito e Visualização
+\begin{frame}[fragile,shrink]{GridLayout}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item Organiza componentes em uma \textbf{grade retangular}.
+                \item Todos os componentes têm o \textbf{mesmo tamanho}.
+                \item Células preenchidas da esquerda para direita, de cima para baixo.
+                \item Útil para calculadoras, teclados numéricos, etc.
+            \end{itemize}
+            
+            \vspace{0.3cm}
+            \begin{block}{Construtores}
+                \footnotesize
+                \texttt{GridLayout(int rows, int cols)}\\
+                \texttt{GridLayout(int rows, int cols, int hgap, int vgap)}
+            \end{block}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.7, transform shape]
+                % Grade 3x3
+                \foreach \i in {0,1,2} {
+                    \foreach \j in {0,1,2} {
+                        \draw[fill=blue!20, draw=black!70, thick] 
+                            (\i*1.5, -\j*1.2) rectangle ++(1.3, 1);
+                        \node[font=\small] at (\i*1.5+0.65, -\j*1.2+0.5) 
+                            {\i,\j};
+                    }
+                }
+                \node[font=\small, below] at (2.25, -3.8) 
+                    {Grid 3×3 (todas células iguais)};
+            \end{tikzpicture}
+            \end{center}
+            
+            \vspace{0.3cm}
+            \begin{alertblock}{Importante}
+                \footnotesize
+                Componentes são \textbf{esticados} para preencher toda a célula!
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 9: Exemplo Java - GridLayout
+\begin{frame}[fragile,shrink]{Exemplo Java: GridLayout (Calculadora)}
+    \begin{columns}[T]
+        \begin{column}{0.58\textwidth}
+            \begin{lstlisting}[language=Java, basicstyle=\tiny\ttfamily, keywordstyle=\color{blue}, numbers=left, numberstyle=\tiny\color{gray}]
+import javax.swing.*;
+import java.awt.*;
+
+public class GridLayoutDemo extends JFrame {
+    
+    public GridLayoutDemo() {
+        // Grid 4x4 com espaçamento de 5 pixels
+        setLayout(new GridLayout(4, 4, 5, 5));
+        
+        // Botões de 0-9 e operações
+        String[] buttons = {
+            "7", "8", "9", "/",
+            "4", "5", "6", "*",
+            "1", "2", "3", "-",
+            "0", ".", "=", "+"
+        };
+        
+        for (String text : buttons) {
+            JButton btn = new JButton(text);
+            btn.setFont(new Font("Arial", Font.BOLD, 20));
+            add(btn);
+        }
+        
+        setSize(300, 350);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setVisible(true);
+    }
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> 
+            new GridLayoutDemo());
+    }
+}
+            \end{lstlisting}
+        \end{column}
+        
+        \begin{column}{0.38\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.65]
+                % Janela
+%                \draw[thick, rounded corners=2pt] (0,0) rectangle (4,5);
+                \node[font=\tiny] at (2, 5.3) {GridLayoutDemo};
+                
+                % Grade de botões
+                \foreach \row in {0,1,2,3} {
+                    \foreach \col in {0,1,2,3} {
+                        \draw[fill=gray!20, draw=black!60, rounded corners=1pt] 
+                            (\col*0.95+0.2, 4.5-\row*1.1) rectangle ++(0.85, 0.95);
+                    }
+                }
+                
+                % Números e operações
+                \node at (0.625, 4.975) {\small 7};
+                \node at (1.575, 4.975) {\small 8};
+                \node at (2.525, 4.975) {\small 9};
+                \node at (3.475, 4.975) {\small /};
+                
+                \node at (0.625, 3.875) {\small 4};
+                \node at (1.575, 3.875) {\small 5};
+                \node at (2.525, 3.875) {\small 6};
+                \node at (3.475, 3.875) {\small *};
+                
+                \node at (0.625, 2.775) {\small 1};
+                \node at (1.575, 2.775) {\small 2};
+                \node at (2.525, 2.775) {\small 3};
+                \node at (3.475, 2.775) {\small -};
+                
+                \node at (0.625, 1.675) {\small 0};
+                \node at (1.575, 1.675) {\small .};
+                \node at (2.525, 1.675) {\small =};
+                \node at (3.475, 1.675) {\small +};
+            \end{tikzpicture}
+            \end{center}
+            
+            \vspace{0.3cm}
+            \begin{block}{Características}
+                \tiny
+                • Grid 4×4 com gap de 5px\\
+                • Botões preenchem células\\
+                • Ordem: esquerda→direita
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 10: CardLayout - Conceito
+\begin{frame}[fragile]{CardLayout}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \item Empilha componentes como \textbf{cartas em um baralho}.
+                \item Apenas \textbf{um componente visível} por vez.
+                \item Ideal para \textbf{wizards}, painéis de abas customizados.
+                \item Navegação: \texttt{first()}, \texttt{next()}, \texttt{previous()}, \texttt{last()}, \texttt{show()}.
+            \end{itemize}
+            
+            \vspace{0.3cm}
+            \begin{block}{Métodos Principais}
+                \footnotesize
+                \texttt{next(Container parent)}\\
+                \texttt{previous(Container parent)}\\
+                \texttt{show(Container parent, String name)}
+            \end{block}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.8]
+                % Cartas empilhadas
+                \fill[fill=gray!30, draw=black!50] (0.3, 0.2) rectangle (3.3, 3);
+                \node[font=\tiny] at (1.8, 1.6) {Card 3};
+                
+                \fill[fill=gray!40, draw=black!60] (0.15, 0.3) rectangle (3.15, 3.1);
+                \node[font=\tiny] at (1.65, 1.7) {Card 2};
+                
+                \fill[fill=blue!20, draw=blue!70, line width=1.5pt] 
+                    (0, 0.4) rectangle (3, 3.2);
+                \node[font=\small\bfseries] at (1.5, 1.8) {Card 1 (visível)};
+                
+                % Setas de navegação
+                \draw[->, >=stealth, thick, red] (3.5, 1.8) -- (4.2, 1.8);
+                \node[font=\tiny, red] at (3.85, 2.1) {next()};
+            \end{tikzpicture}
+            \end{center}
+            
+            \vspace{0.3cm}
+            \begin{alertblock}{Conceito}
+                \footnotesize
+                Apenas a carta do \textbf{topo} é exibida!
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 12: GridBagLayout - Conceito
+\begin{frame}[fragile]{GridBagLayout}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \item O layout mais \textbf{poderoso e flexível} do AWT/Swing.
+                \item Componentes podem ocupar \textbf{múltiplas células}.
+                \item Controle fino de tamanho, alinhamento, preenchimento.
+                \item Complexidade: requer \texttt{GridBagConstraints}.
+            \end{itemize}
+            
+            \vspace{0.3cm}
+            \begin{block}{GridBagConstraints}
+                \footnotesize
+                • \texttt{gridx, gridy} — posição na grade\\
+                • \texttt{gridwidth, gridheight} — células ocupadas\\
+                • \texttt{fill} — como preencher (HORIZONTAL, VERTICAL, BOTH)\\
+                • \texttt{anchor} — alinhamento na célula\\
+                • \texttt{weightx, weighty} — peso ao redimensionar
+            \end{block}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \begin{center}
+            \begin{tikzpicture}[scale=0.65]
+                % Grade base
+                \draw[help lines, gray!30] (0,0) grid (4,4);
+                
+                % Componente 1 (2x1)
+                \fill[fill=blue!20, draw=blue!70, thick] 
+                    (0,3) rectangle (2,4);
+                \node[font=\tiny] at (1, 3.5) {gridwidth=2};
+                
+                % Componente 2 (1x2)
+                \fill[fill=green!20, draw=green!70, thick] 
+                    (2,2) rectangle (3,4);
+                \node[font=\tiny, rotate=90] at (2.5, 3) {gridheight=2};
+                
+                % Componente 3 (1x1)
+                \fill[fill=red!20, draw=red!70, thick] 
+                    (0,2) rectangle (1,3);
+                \node[font=\tiny] at (0.5, 2.5) {1×1};
+                
+                % Componente 4 (3x1)
+                \fill[fill=yellow!30, draw=orange!70, thick] 
+                    (0,0) rectangle (3,1);
+                \node[font=\tiny] at (1.5, 0.5) {gridwidth=3};
+                
+                % Outros
+                \fill[fill=purple!20, draw=purple!70, thick] 
+                    (1,2) rectangle (2,3);
+                \fill[fill=cyan!20, draw=cyan!70, thick] 
+                    (3,1) rectangle (4,2);
+            \end{tikzpicture}
+            \end{center}
+            
+            \vspace{0.2cm}
+            \begin{alertblock}{Atenção}
+                \tiny
+                GridBagLayout é poderoso mas verboso. Para layouts simples, prefira outros gerenciadores!
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 14: Comparação dos Layouts
+\begin{frame}[shrink]{Comparação: Quando Usar Cada Layout?}
+    \begin{center}
+    \small
+    \begin{tabular}{|l|p{5cm}|p{4cm}|}
+        \hline
+        \textbf{Layout} & \textbf{Quando Usar} & \textbf{Exemplo} \\
+        \hline
+        \texttt{FlowLayout} & Componentes em sequência, tamanho natural & Barra de ferramentas \\
+        \hline
+        \texttt{BorderLayout} & 5 regiões bem definidas, janelas principais & JFrame com menu/status \\
+        \hline
+        \texttt{GridLayout} & Grade uniforme, todas células iguais & Calculadora, teclado \\
+        \hline
+        \texttt{CardLayout} & Alternar entre painéis diferentes & Wizard, abas customizadas \\
+        \hline
+        \texttt{GridBagLayout} & Controle fino, células de tamanhos variados & Formulários complexos \\
+        \hline
+    \end{tabular}
+    \end{center}
+    
+    \vspace{0.4cm}
+    \begin{block}{Dica Prática}
+        \centering
+        Combine layouts: use \texttt{BorderLayout} na janela principal e \texttt{GridLayout} 
+        ou \texttt{FlowLayout} nos painéis internos!
+    \end{block}
+    
+    \vspace{0.3cm}
+    \begin{alertblock}{Layout Moderno}
+        \centering
+        Considere também: \texttt{GroupLayout} (NetBeans), \texttt{MigLayout} (biblioteca externa)
+    \end{alertblock}
 \end{frame}
 
 \end{document}
+
