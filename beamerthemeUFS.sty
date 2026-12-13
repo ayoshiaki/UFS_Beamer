@@ -11,6 +11,7 @@
 % Required packages
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
+\RequirePackage{amssymb}
 
 % Remove navigation symbols
 \setbeamertemplate{navigation symbols}{}
@@ -19,106 +20,135 @@
 \newcommand{\departmentlogo}[1]{\def\@departmentlogo{#1}}
 \departmentlogo{} % Initialize empty
 
-% Frame title template with logos
-\setbeamertemplate{frametitle}{
-	\vspace{0.25cm}
- 
+% ------------------------------------------------------------------
+% Frame title: full-width blue band, white monogram, gold accent rule
+% ------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
   \begin{beamercolorbox}[
     wd=\paperwidth,
-    leftskip=0.02\paperwidth,
-    rightskip=0.02\paperwidth,
-    sep=0.01\paperheight
-  ]{frametitle}
-    \usebeamerfont{frametitle}\insertframetitle
-    \ifx\insertframesubtitle\@empty\else
-      \par\vspace{0.005\paperheight}
-      \usebeamerfont{framesubtitle}\insertframesubtitle
-    \fi
-  \end{beamercolorbox}
-  
-  \vspace{-0.25cm}
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.003\paperheight]{palette primary}
-  \end{beamercolorbox}
-
-
-  % Add logos in the header
+    leftskip=\ifx\@departmentlogo\@empty 0.5cm\else 1.6cm\fi,
+    rightskip=1.6cm plus 1fil,
+    sep=0pt
+  ]{frametitle}%
+    \vbox{%
+      \vskip0.24cm
+      \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
+      \ifx\insertframesubtitle\@empty\else
+        \vskip-0.05cm
+        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+         \strut\insertframesubtitle\strut\par}%
+      \fi
+      \vskip0.16cm}%
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.6pt,dp=0pt]{frametitle accent}
+  \end{beamercolorbox}%
   \begin{tikzpicture}[remember picture,overlay]
-    % UFS Logo (right side)
-    \node[anchor=north east,inner sep=0.1cm] at (current page.north east) {
-      \includegraphics[height=0.1\paperheight]{ufs_monograma_positivo.png}
-    };
-    
-    % Department Logo (left side, if defined)
+    % UFS monogram (white) at the right end of the band
+    \node[anchor=north east,inner sep=0pt]
+      at ([xshift=-0.3cm,yshift=-0.13cm]current page.north east) {%
+      \includegraphics[height=0.74cm]{ufs_monograma_negativo.png}};
+    % Department logo (left side, if defined)
     \ifx\@departmentlogo\@empty\else
-      \node[anchor=north west,inner sep=0.1cm] at (current page.north west) {
-        \includegraphics[height=0.07\paperheight]{\@departmentlogo}
-      };
+      \node[anchor=north west,inner sep=0pt]
+        at ([xshift=0.3cm,yshift=-0.13cm]current page.north west) {%
+        \includegraphics[height=0.74cm]{\@departmentlogo}};
     \fi
-  \end{tikzpicture}
- 
+  \end{tikzpicture}%
+  \vskip0.1cm
 }
-% Title page template
-\setbeamertemplate{title page}{
-  % Background
+
+% ------------------------------------------------------------------
+% Title page: blue background, darker diagonal panel, left-aligned text
+% ------------------------------------------------------------------
+\setbeamertemplate{title page}{%
   \begin{tikzpicture}[remember picture,overlay]
     \fill[UFSBlue] (current page.north west) rectangle (current page.south east);
-
-  \end{tikzpicture}
-  
-    % UFS Logo (if available, otherwise placeholder)
-    \includegraphics[width=0.15\textwidth]{ufs_principal_negativa.png}
-    
-  \begin{center}
-    
-    \vspace{1cm}
-    
+    \fill[UFSDarkBlue]
+      ([xshift=-0.30\paperwidth]current page.north east)
+      -- (current page.north east)
+      -- (current page.south east)
+      -- ([xshift=-0.18\paperwidth]current page.south east) -- cycle;
+    \node[anchor=south east,inner sep=0pt,opacity=0.12]
+      at ([xshift=-0.6cm,yshift=0.6cm]current page.south east) {%
+      \includegraphics[height=0.55\paperheight]{ufs_monograma_negativo.png}};
+    \node[anchor=north west,inner sep=0pt]
+      at ([xshift=0.9cm,yshift=-0.55cm]current page.north west) {%
+      \includegraphics[height=0.17\paperheight]{ufs_principal_negativa.png}};
+  \end{tikzpicture}%
+  \vskip0.15\paperheight
+  \hspace*{0.4cm}%
+  \begin{minipage}[t]{0.66\paperwidth}
+    \raggedright
     {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
-    
-    \vspace{0.3cm}
-    
     \ifx\insertsubtitle\@empty\else
+      \vskip0.18cm
       {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
-      \vspace{0.5cm}
     \fi
-    
-    \vspace{1cm}
-    
+    \vskip0.35cm
+    {\color{UFSYellow}\rule{2.2cm}{2pt}\par}
+    \vskip0.35cm
     {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
-    
-    \vspace{0.3cm}
-    
+    \vskip0.12cm
     {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
-    
-    \vspace{0.5cm}
-    
+    \vskip0.3cm
     {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
-  \end{center}
+  \end{minipage}%
 }
 
-% Section page template
+% ------------------------------------------------------------------
+% Section page: big gold number + section name
+% ------------------------------------------------------------------
 \AtBeginSection[]{
   \begin{frame}[plain,noframenumbering]
     \begin{tikzpicture}[remember picture,overlay]
       \fill[UFSBlue] (current page.north west) rectangle (current page.south east);
-    \end{tikzpicture}
+      \fill[UFSDarkBlue]
+        ([xshift=-0.30\paperwidth]current page.north east)
+        -- (current page.north east)
+        -- (current page.south east)
+        -- ([xshift=-0.18\paperwidth]current page.south east) -- cycle;
+      \node[anchor=south east,inner sep=0pt,opacity=0.12]
+        at ([xshift=-0.6cm,yshift=0.6cm]current page.south east) {%
+        \includegraphics[height=0.55\paperheight]{ufs_monograma_negativo.png}};
+    \end{tikzpicture}%
     \vfill
-    \begin{center}
+    \hspace*{0.4cm}%
+    \begin{minipage}{0.66\paperwidth}
+      \raggedright
+      {\usebeamerfont{section number}\usebeamercolor[fg]{section number}%
+       \ifnum\value{section}<10 0\fi\insertsectionnumber\par}
+      \vskip0.2cm
+      {\color{UFSYellow}\rule{2.2cm}{2pt}\par}
+      \vskip0.3cm
       {\usebeamerfont{section title}\usebeamercolor[fg]{title}\insertsection\par}
-    \end{center}
+    \end{minipage}
     \vfill
   \end{frame}
 }
 
-% Footline template with logos
-\setbeamertemplate{footline}{
-  \begin{beamercolorbox}[wd=\paperwidth,ht=0.4cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{footline}
-    \usebeamerfont{footline}
-    \insertshortauthor\hfill\insertframenumber/\inserttotalframenumber
-  \end{beamercolorbox}
+% ------------------------------------------------------------------
+% Footline: hairline progress bar, author left, page number right
+% ------------------------------------------------------------------
+\setbeamertemplate{footline}{%
+  \usebeamercolor{progress bar}%
+  \begin{tikzpicture}
+    \pgfmathsetmacro{\ufs@progress}{min(1,max(0,\insertframenumber/max(1,\inserttotalframenumber)))}
+    \fill[color=progress bar.bg] (0,0) rectangle (\paperwidth,0.6pt);
+    \fill[color=progress bar.fg] (0,0) rectangle (\ufs@progress\paperwidth,0.6pt);
+  \end{tikzpicture}%
+  \par\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.35cm,dp=0.2cm,leftskip=0.5cm,rightskip=0.5cm]{footline}
+    \usebeamerfont{footline}%
+    \insertshortauthor\hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}%
 }
 
 % Item templates
-\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize item}{\raisebox{0.12ex}{\scriptsize$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.15ex}{\tiny$\blacksquare$}}
+\setbeamertemplate{itemize subsubitem}{\raisebox{0.2ex}{\tiny$\bullet$}}
 \setbeamertemplate{enumerate items}[default]
 
 % Block templates with rounded corners

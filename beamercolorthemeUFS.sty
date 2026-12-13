@@ -6,6 +6,7 @@
 % Define UFS official colors (from brand manual)
 % Primary color: UFS Blue (CMYK 100/80/0/0)
 \definecolor{UFSBlue}{RGB}{3,78,162}
+\definecolor{UFSDarkBlue}{RGB}{2,55,118}   % deeper shade for backgrounds/accents
 
 % Secondary colors from the coat of arms
 \definecolor{UFSYellow}{RGB}{253,185,19}  % Gold/Yellow (CMYK 0/30/100/0)
@@ -16,7 +17,9 @@
 \definecolor{UFSLightGray}{RGB}{230,230,230}
 
 % Apply colors to beamer elements
+\setbeamercolor{normal text}{fg=black!85}
 \setbeamercolor{structure}{fg=UFSBlue}
+\setbeamercolor{alerted text}{fg=UFSRed!90!black}
 \setbeamercolor{palette primary}{bg=UFSBlue,fg=white}
 \setbeamercolor{palette secondary}{bg=UFSYellow,fg=black}
 \setbeamercolor{palette tertiary}{bg=UFSRed,fg=white}
@@ -24,33 +27,38 @@
 
 % Title page colors
 \setbeamercolor{title}{fg=white}
-\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{subtitle}{fg=white!85!UFSBlue}
 \setbeamercolor{author}{fg=white}
-\setbeamercolor{institute}{fg=white}
-\setbeamercolor{date}{fg=white}
+\setbeamercolor{institute}{fg=white!80!UFSBlue}
+\setbeamercolor{date}{fg=white!70!UFSBlue}
 
-% Frame title color
-\setbeamercolor{frametitle}{fg=UFSBlue,bg=white}
-\setbeamercolor{framesubtitle}{fg=UFSGray}
+% Frame title: white on a full-width blue band, thin gold accent below
+\setbeamercolor{frametitle}{fg=white,bg=UFSBlue}
+\setbeamercolor{framesubtitle}{fg=white!80!UFSBlue}
+\setbeamercolor{frametitle accent}{bg=UFSYellow}
 
-% Block colors
+% Block colors: tinted bodies matching the title colour
 \setbeamercolor{block title}{bg=UFSBlue,fg=white}
-\setbeamercolor{block body}{bg=UFSLightGray,fg=black}
-\setbeamercolor{block title alerted}{bg=UFSRed,fg=white}
-\setbeamercolor{block body alerted}{bg=UFSLightGray,fg=black}
+\setbeamercolor{block body}{bg=UFSBlue!7,fg=black!85}
+\setbeamercolor{block title alerted}{bg=UFSRed!90!black,fg=white}
+\setbeamercolor{block body alerted}{bg=UFSRed!7,fg=black!85}
 \setbeamercolor{block title example}{bg=UFSYellow,fg=black}
-\setbeamercolor{block body example}{bg=UFSLightGray,fg=black}
+\setbeamercolor{block body example}{bg=UFSYellow!14,fg=black!85}
 
 % Item colors
 \setbeamercolor{item}{fg=UFSBlue}
-\setbeamercolor{subitem}{fg=UFSYellow}
-\setbeamercolor{subsubitem}{fg=UFSRed}
+\setbeamercolor{subitem}{fg=UFSGray}
+\setbeamercolor{subsubitem}{fg=UFSGray!70}
 
 % Table of contents colors
 \setbeamercolor{section in toc}{fg=UFSBlue}
 \setbeamercolor{subsection in toc}{fg=UFSGray}
 
+% Section page
+\setbeamercolor{section number}{fg=UFSYellow}
+
 % Footer colors
-\setbeamercolor{footline}{fg=UFSGray,bg=UFSLightGray}
+\setbeamercolor{footline}{fg=UFSGray,bg=white}
+\setbeamercolor{progress bar}{fg=UFSBlue,bg=UFSLightGray}
 
 \mode<all>

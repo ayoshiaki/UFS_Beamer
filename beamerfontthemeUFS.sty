@@ -3,13 +3,19 @@
 
 \mode<presentation>
 
-% Try to use Ubuntu font (official UFS typography)
-% If Ubuntu is not available, fall back to Helvetica/Arial
+% Ubuntu (official UFS typography) needs xelatex/lualatex.
+% Under pdflatex we use Fira Sans, a humanist sans close to Ubuntu,
+% with Inconsolata for monospaced text.
 \usepackage{ifxetex,ifluatex}
 \ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
-  \usepackage{helvet}  % Fallback to Helvetica
+  \IfFileExists{FiraSans.sty}{%
+    \usepackage[sfdefault,lining]{FiraSans}%
+  }{%
+    \usepackage{helvet}%
+  }
+  \IfFileExists{zi4.sty}{\usepackage[varqu,scaled=0.95]{zi4}}{}
   \renewcommand{\familydefault}{\sfdefault}
 \else % if luatex or xelatex
   \usepackage{fontspec}
@@ -25,12 +31,12 @@
 % Set beamer fonts
 \setbeamerfont{title}{size=\LARGE,series=\bfseries}
 \setbeamerfont{subtitle}{size=\large,series=\normalfont}
-\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{author}{size=\normalsize,series=\bfseries}
 \setbeamerfont{institute}{size=\small}
-\setbeamerfont{date}{size=\small}
+\setbeamerfont{date}{size=\footnotesize}
 
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
-\setbeamerfont{framesubtitle}{size=\normalsize,series=\normalfont}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\normalfont}
 
 \setbeamerfont{block title}{size=\normalsize,series=\bfseries}
 \setbeamerfont{block body}{size=\small}
@@ -40,5 +46,6 @@
 
 % Section page fonts
 \setbeamerfont{section title}{size=\Huge,series=\bfseries}
+\setbeamerfont{section number}{size=\fontsize{54}{54}\selectfont,series=\bfseries}
 
 \mode<all>
